@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Upload
 
 from app.auth import CurrentUser, get_current_user, require_dlh
 from app.models.schemas import UploadResponse
-from app.services import db_service
+from app.services import db_service, wilayah
 from app.services.yolo_service import detect_blockage
 from app.utils.image_preprocess import preprocess_image
 from app.utils.photo_privacy import InvalidImage, clean_photo, in_jakarta
@@ -44,15 +44,20 @@ async def upload_drainage_photo(
     file:          UploadFile       = File(...),
     latitude:      Optional[float]  = Form(None, ge=-90, le=90),
     longitude:     Optional[float]  = Form(None, ge=-180, le=180),
-    kelurahan:     str              = Form(..., min_length=1, max_length=100),
-    kecamatan:     str              = Form(..., min_length=1, max_length=100),
+    kelurahan_kode: str             = Form(..., min_length=13, max_length=13),
     reporter_note: Optional[str]    = Form(None),
     user:          CurrentUser      = Depends(get_current_user),
 ):
     """Warga (atau petugas) yang sudah login mengirim foto drainase.
     - Identitas pelapor diambil dari token login, bukan dari form.
+    - kelurahan_kode = kode Kepmendagri (mis. 31.72.01.1001); nama kelurahan &
+      kecamatan diambil dari daftar resmi, bukan dari teks bebas.
     - latitude/longitude diisi frontend hanya kalau GPS perangkat berhasil.
     - Metadata foto (termasuk GPS) dihapus sebelum dianalisis dan disimpan."""
+    area = wilayah.get(kelurahan_kode)
+    if not area:
+        raise HTTPException(status_code=400, detail="Kelurahan tidak dikenal. Pilih dari daftar kelurahan DKI Jakarta.")
+
     if file.content_type not in ALLOWED_TYPES:
         raise HTTPException(status_code=400, detail="Format file tidak didukung. Gunakan JPG atau PNG.")
 
@@ -98,8 +103,9 @@ async def upload_drainage_photo(
         db_service.insert_report({
             "id":                  detection_id,
             "user_id":             user.id,
-            "kelurahan":           kelurahan.strip(),
-            "kecamatan":           kecamatan.strip(),
+            "kelurahan_kode":      area["kode"],
+            "kelurahan":           area["kelurahan"],
+            "kecamatan":           area["kecamatan"],
             "latitude":            latitude,
             "longitude":           longitude,
             "location_source":     location_source,

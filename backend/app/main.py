@@ -15,7 +15,7 @@ from fastapi.responses import JSONResponse
 # Baca backend/.env (kalau ada) sebelum modul lain membaca os.environ.
 load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env"))
 
-from app.api import routes_detection, routes_risk, routes_dashboard  # noqa: E402
+from app.api import routes_detection, routes_risk, routes_dashboard, routes_wilayah  # noqa: E402
 from app.services.db_service import DatabaseError, DatabaseNotConfigured, supabase_url  # noqa: E402
 
 try:
@@ -58,6 +58,7 @@ def database_error_handler(_request: Request, exc: DatabaseError):
 app.include_router(routes_detection.router, prefix="/api/detection", tags=["Detection"])
 app.include_router(routes_risk.router,      prefix="/api/risk",      tags=["Risk Score"])
 app.include_router(routes_dashboard.router, prefix="/api/dashboard", tags=["Dashboard"])
+app.include_router(routes_wilayah.router,   prefix="/api/wilayah",   tags=["Wilayah"])
 
 @app.get("/")
 def root():

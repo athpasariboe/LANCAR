@@ -17,7 +17,7 @@ PHOTO_BUCKET = "report-photos"
 # Kolom yang boleh keluar ke frontend. user_id, photo_path, handled_by sengaja
 # tidak ikut: frontend tidak butuh, dan makin sedikit data pribadi makin aman.
 REPORT_COLUMNS = (
-    "id,kelurahan,kecamatan,latitude,longitude,location_source,blockage_percentage,severity_class,"
+    "id,kelurahan_kode,kelurahan,kecamatan,latitude,longitude,location_source,blockage_percentage,severity_class,"
     "waste_type,confidence_score,risk_level,reporter_note,status,created_at,handled_at"
 )
 

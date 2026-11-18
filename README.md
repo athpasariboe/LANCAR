@@ -37,6 +37,8 @@ presentation).
 
    [`002_location_source.sql`](supabase/002_location_source.sql) adds
    `reports.location_source` (see "Photo privacy and location" below).
+   [`003_kelurahan_kode.sql`](supabase/003_kelurahan_kode.sql) adds
+   `reports.kelurahan_kode` (see "Kelurahan list" below).
 3. Optional for testing: **Authentication > Sign In / Providers > Email**, turn off
    **Confirm email** so test accounts can log in without clicking an e-mail link.
 4. Copy the keys (Project Settings > API Keys) into the `.env` files below.
@@ -84,6 +86,27 @@ The report location is chosen in this order and recorded in `location_source`:
 
 Photos uploaded before this existed can be cleaned with
 `venv\Scripts\python.exe scripts\strip_stored_photo_metadata.py` (from `backend/`).
+
+### Kelurahan list
+
+All 267 kelurahan of DKI Jakarta (44 kecamatan, 6 kota/kabupaten) from the official
+region codes, **Kepmendagri No 300.2.2-2138 Tahun 2025**, as published in
+[github.com/cahyadsn/wilayah](https://github.com/cahyadsn/wilayah) (MIT licence).
+
+- [`data/wilayah/dki_kelurahan.json`](data/wilayah/dki_kelurahan.json) is the
+  single list used by the backend and, through `GET /api/wilayah/kelurahan`
+  (public, no login), by the upload page.
+- Rebuild it with `backend\venv\Scripts\python.exe data\scripts\build_kelurahan.py`
+  (from the project root). The source is pinned to one commit, so the output is
+  always the same; the script stops if the source no longer names that Kepmendagri
+  or if a kelurahan has no parent kecamatan/kota.
+- Reports store the code (`kelurahan_kode`, e.g. `31.72.01.1005` = Pluit). The
+  backend rejects unknown codes and takes the kelurahan and kecamatan names from
+  the list, so names are always spelled the official way.
+
+The original version had 10 hard-coded names. "Mampang" and "Tebet" are not
+kelurahan (the official ones are Mampang Prapatan, Tebet Barat and Tebet Timur),
+and six others are shared with a kecamatan name. Codes avoid that ambiguity.
 
 ## 2. Backend (FastAPI)
 
@@ -167,8 +190,10 @@ The original code is in the first git commit; see the commit history for each fi
 
 Done: settings in `.env` (fix 8); reports in the Supabase database (fix 2); login
 and role checked by the backend, no e-mails stored or shown (fix 1); photo
-metadata removed, photo GPS used only as a fallback location (fix 3).
+metadata removed, photo GPS used only as a fallback location (fix 3); official
+list of all 267 kelurahan for reports (fix 6; the dashboard's risk table still
+shows the old 10 areas until fixes 4/5 replace the LSTM).
 
-Still to fix: only 10 hard-coded areas (6), random
+Still to fix: random
 values in risk scores (4), LSTM on synthetic data (5), any image accepted as a
 drain (7), empty placeholder files (9).

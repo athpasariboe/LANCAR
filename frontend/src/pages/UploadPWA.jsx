@@ -1,26 +1,12 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect, useMemo } from 'react'
 import { useAuth } from '../AuthContext'
 import Navbar from '../components/Navbar'
-import { api } from '../utils/apiClient'
+import { api, fetchWithRetry } from '../utils/apiClient'
 import './UploadPWA.css'
 
-// HARUS sinkron dengan KELURAHAN_LIST di lstm_service.py dan
-// KELURAHAN_KECAMATAN di routes_dashboard.py — kalau warga lapor
-// kelurahan di luar daftar ini, laporannya tidak akan ikut terhitung
-// di risk score / dashboard DLH.
-const KELURAHAN_KECAMATAN = {
-  'Pluit':          'Penjaringan',
-  'Koja':           'Koja',
-  'Tambora':        'Tambora',
-  'Cilincing':      'Cilincing',
-  'Palmerah':       'Palmerah',
-  'Penjaringan':    'Penjaringan',
-  'Mampang':        'Mampang Prapatan',
-  'Senen':          'Senen',
-  'Tebet':          'Tebet',
-  'Pasar Minggu':   'Pasar Minggu',
-}
-const KELURAHAN_OPTIONS = Object.keys(KELURAHAN_KECAMATAN)
+// Daftar kelurahan resmi (Kepmendagri 2025, 267 kelurahan DKI Jakarta) diambil
+// dari backend: /api/wilayah/kelurahan. Yang dikirim saat upload adalah kodenya.
+const shortKota = (kota) => kota.replace(/^(Kota|Kabupaten) Administrasi /, '')
 
 const JAKARTA_CENTER = { latitude: -6.2088, longitude: 106.8456 }
 
@@ -66,7 +52,33 @@ export default function UploadPWA() {
   const [coords, setCoords]         = useState(JAKARTA_CENTER)
   const [gpsStatus, setGpsStatus]   = useState('idle') // idle | loading | success | error
 
-  const kecamatan = KELURAHAN_KECAMATAN[kelurahan] || ''
+  const [wilayah, setWilayah]           = useState([])   // [{kode, kelurahan, kecamatan, kota}]
+  const [wilayahError, setWilayahError] = useState(false)
+  const [areaSearch, setAreaSearch]     = useState('')
+
+  useEffect(() => {
+    fetchWithRetry('/api/wilayah/kelurahan')
+      .then(res => setWilayah(res.data.kelurahan || []))
+      .catch(() => setWilayahError(true))
+  }, [])
+
+  // `kelurahan` menyimpan kode Kepmendagri yang dipilih.
+  const selectedArea = wilayah.find(w => w.kode === kelurahan)
+  const kecamatan = selectedArea ? `${selectedArea.kecamatan}, ${shortKota(selectedArea.kota)}` : ''
+
+  // Hasil pencarian, dikelompokkan per kecamatan untuk <optgroup>.
+  const areaGroups = useMemo(() => {
+    const q = areaSearch.trim().toLowerCase()
+    const groups = new Map()
+    for (const w of wilayah) {
+      const match = !q || w.kelurahan.toLowerCase().includes(q) || w.kecamatan.toLowerCase().includes(q)
+      if (!match && w.kode !== kelurahan) continue
+      const key = `Kec. ${w.kecamatan} — ${shortKota(w.kota)}`
+      if (!groups.has(key)) groups.set(key, [])
+      groups.get(key).push(w)
+    }
+    return [...groups.entries()]
+  }, [wilayah, areaSearch, kelurahan])
 
   const useMyLocation = () => {
     if (!navigator.geolocation) {
@@ -160,8 +172,7 @@ export default function UploadPWA() {
       formData.append('latitude', coords.latitude)
       formData.append('longitude', coords.longitude)
     }
-    formData.append('kelurahan', kelurahan)
-    formData.append('kecamatan', kecamatan)
+    formData.append('kelurahan_kode', kelurahan)
     if (note) formData.append('reporter_note', note.trim())
     // Identitas pelapor tidak dikirim lewat form: backend membacanya dari token login.
 
@@ -300,16 +311,33 @@ export default function UploadPWA() {
 
             <div className="form-group">
               <label className="form-label">Kelurahan <span className="required">*</span></label>
+              <input
+                className="form-input"
+                type="search"
+                value={areaSearch}
+                onChange={e => setAreaSearch(e.target.value)}
+                placeholder="Cari nama kelurahan atau kecamatan..."
+                disabled={wilayah.length === 0}
+                style={{ marginBottom: 6 }}
+              />
               <select
                 className={`form-input ${fieldErrors.kelurahan ? 'input-error' : ''}`}
                 value={kelurahan}
                 onChange={e => { setKelurahan(e.target.value); setFieldErrors(p => ({ ...p, kelurahan: null })) }}
+                disabled={wilayah.length === 0}
               >
-                <option value="">Pilih kelurahan...</option>
-                {KELURAHAN_OPTIONS.map(k => (
-                  <option key={k} value={k}>{k}</option>
+                <option value="">
+                  {wilayahError ? 'Gagal memuat daftar kelurahan' :
+                   wilayah.length === 0 ? 'Memuat daftar kelurahan...' :
+                   `Pilih kelurahan (${areaGroups.reduce((n, [, items]) => n + items.length, 0)} cocok)...`}
+                </option>
+                {areaGroups.map(([group, items]) => (
+                  <optgroup key={group} label={group}>
+                    {items.map(w => <option key={w.kode} value={w.kode}>{w.kelurahan}</option>)}
+                  </optgroup>
                 ))}
               </select>
+              {wilayahError && <div className="field-error-text">⚠️ Daftar kelurahan tidak bisa dimuat. Periksa koneksi lalu muat ulang halaman.</div>}
               {fieldErrors.kelurahan && <div className="field-error-text">⚠️ {fieldErrors.kelurahan}</div>}
             </div>
 

@@ -1,0 +1,2148 @@
+{
+ "sumber": "Kepmendagri No 300.2.2-2138 Tahun 2025",
+ "sumber_data": "https://github.com/cahyadsn/wilayah (MIT), commit d68e8d5516f9",
+ "provinsi": "DKI Jakarta",
+ "jumlah": {
+  "kota": 6,
+  "kecamatan": 44,
+  "kelurahan": 267
+ },
+ "kelurahan": [
+  {
+   "kode": "31.01.01.1001",
+   "kelurahan": "Pulau Panggang",
+   "kecamatan": "Kepulauan Seribu Utara",
+   "kode_kecamatan": "31.01.01",
+   "kota": "Kabupaten Administrasi Kepulauan Seribu",
+   "kode_kota": "31.01"
+  },
+  {
+   "kode": "31.01.01.1002",
+   "kelurahan": "Pulau Kelapa",
+   "kecamatan": "Kepulauan Seribu Utara",
+   "kode_kecamatan": "31.01.01",
+   "kota": "Kabupaten Administrasi Kepulauan Seribu",
+   "kode_kota": "31.01"
+  },
+  {
+   "kode": "31.01.01.1003",
+   "kelurahan": "Pulau Harapan",
+   "kecamatan": "Kepulauan Seribu Utara",
+   "kode_kecamatan": "31.01.01",
+   "kota": "Kabupaten Administrasi Kepulauan Seribu",
+   "kode_kota": "31.01"
+  },
+  {
+   "kode": "31.01.02.1001",
+   "kelurahan": "Pulau Untung Jawa",
+   "kecamatan": "Kepulauan Seribu Selatan",
+   "kode_kecamatan": "31.01.02",
+   "kota": "Kabupaten Administrasi Kepulauan Seribu",
+   "kode_kota": "31.01"
+  },
+  {
+   "kode": "31.01.02.1002",
+   "kelurahan": "Pulau Tidung",
+   "kecamatan": "Kepulauan Seribu Selatan",
+   "kode_kecamatan": "31.01.02",
+   "kota": "Kabupaten Administrasi Kepulauan Seribu",
+   "kode_kota": "31.01"
+  },
+  {
+   "kode": "31.01.02.1003",
+   "kelurahan": "Pulau Pari",
+   "kecamatan": "Kepulauan Seribu Selatan",
+   "kode_kecamatan": "31.01.02",
+   "kota": "Kabupaten Administrasi Kepulauan Seribu",
+   "kode_kota": "31.01"
+  },
+  {
+   "kode": "31.71.01.1001",
+   "kelurahan": "Gambir",
+   "kecamatan": "Gambir",
+   "kode_kecamatan": "31.71.01",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.01.1002",
+   "kelurahan": "Cideng",
+   "kecamatan": "Gambir",
+   "kode_kecamatan": "31.71.01",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.01.1003",
+   "kelurahan": "Petojo Utara",
+   "kecamatan": "Gambir",
+   "kode_kecamatan": "31.71.01",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.01.1004",
+   "kelurahan": "Petojo Selatan",
+   "kecamatan": "Gambir",
+   "kode_kecamatan": "31.71.01",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.01.1005",
+   "kelurahan": "Kebon Kelapa",
+   "kecamatan": "Gambir",
+   "kode_kecamatan": "31.71.01",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.01.1006",
+   "kelurahan": "Duri Pulo",
+   "kecamatan": "Gambir",
+   "kode_kecamatan": "31.71.01",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.02.1001",
+   "kelurahan": "Pasar Baru",
+   "kecamatan": "Sawah Besar",
+   "kode_kecamatan": "31.71.02",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.02.1002",
+   "kelurahan": "Karang Anyar",
+   "kecamatan": "Sawah Besar",
+   "kode_kecamatan": "31.71.02",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.02.1003",
+   "kelurahan": "Kartini",
+   "kecamatan": "Sawah Besar",
+   "kode_kecamatan": "31.71.02",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.02.1004",
+   "kelurahan": "Gunung Sahari Utara",
+   "kecamatan": "Sawah Besar",
+   "kode_kecamatan": "31.71.02",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.02.1005",
+   "kelurahan": "Mangga Dua Selatan",
+   "kecamatan": "Sawah Besar",
+   "kode_kecamatan": "31.71.02",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.03.1001",
+   "kelurahan": "Kemayoran",
+   "kecamatan": "Kemayoran",
+   "kode_kecamatan": "31.71.03",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.03.1002",
+   "kelurahan": "Kebon Kosong",
+   "kecamatan": "Kemayoran",
+   "kode_kecamatan": "31.71.03",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.03.1003",
+   "kelurahan": "Harapan Mulia",
+   "kecamatan": "Kemayoran",
+   "kode_kecamatan": "31.71.03",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.03.1004",
+   "kelurahan": "Serdang",
+   "kecamatan": "Kemayoran",
+   "kode_kecamatan": "31.71.03",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.03.1005",
+   "kelurahan": "Gunung Sahari Selatan",
+   "kecamatan": "Kemayoran",
+   "kode_kecamatan": "31.71.03",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.03.1006",
+   "kelurahan": "Cempaka Baru",
+   "kecamatan": "Kemayoran",
+   "kode_kecamatan": "31.71.03",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.03.1007",
+   "kelurahan": "Sumur Batu",
+   "kecamatan": "Kemayoran",
+   "kode_kecamatan": "31.71.03",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.03.1008",
+   "kelurahan": "Utan Panjang",
+   "kecamatan": "Kemayoran",
+   "kode_kecamatan": "31.71.03",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.04.1001",
+   "kelurahan": "Senen",
+   "kecamatan": "Senen",
+   "kode_kecamatan": "31.71.04",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.04.1002",
+   "kelurahan": "Kenari",
+   "kecamatan": "Senen",
+   "kode_kecamatan": "31.71.04",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.04.1003",
+   "kelurahan": "Paseban",
+   "kecamatan": "Senen",
+   "kode_kecamatan": "31.71.04",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.04.1004",
+   "kelurahan": "Kramat",
+   "kecamatan": "Senen",
+   "kode_kecamatan": "31.71.04",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.04.1005",
+   "kelurahan": "Kwitang",
+   "kecamatan": "Senen",
+   "kode_kecamatan": "31.71.04",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.04.1006",
+   "kelurahan": "Bungur",
+   "kecamatan": "Senen",
+   "kode_kecamatan": "31.71.04",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.05.1001",
+   "kelurahan": "Cempaka Putih Timur",
+   "kecamatan": "Cempaka Putih",
+   "kode_kecamatan": "31.71.05",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.05.1002",
+   "kelurahan": "Cempaka Putih Barat",
+   "kecamatan": "Cempaka Putih",
+   "kode_kecamatan": "31.71.05",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.05.1003",
+   "kelurahan": "Rawasari",
+   "kecamatan": "Cempaka Putih",
+   "kode_kecamatan": "31.71.05",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.06.1001",
+   "kelurahan": "Menteng",
+   "kecamatan": "Menteng",
+   "kode_kecamatan": "31.71.06",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.06.1002",
+   "kelurahan": "Pegangsaan",
+   "kecamatan": "Menteng",
+   "kode_kecamatan": "31.71.06",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.06.1003",
+   "kelurahan": "Cikini",
+   "kecamatan": "Menteng",
+   "kode_kecamatan": "31.71.06",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.06.1004",
+   "kelurahan": "Gondangdia",
+   "kecamatan": "Menteng",
+   "kode_kecamatan": "31.71.06",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.06.1005",
+   "kelurahan": "Kebon Sirih",
+   "kecamatan": "Menteng",
+   "kode_kecamatan": "31.71.06",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.07.1001",
+   "kelurahan": "Gelora",
+   "kecamatan": "Tanah Abang",
+   "kode_kecamatan": "31.71.07",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.07.1002",
+   "kelurahan": "Bendungan Hilir",
+   "kecamatan": "Tanah Abang",
+   "kode_kecamatan": "31.71.07",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.07.1003",
+   "kelurahan": "Karet Tengsin",
+   "kecamatan": "Tanah Abang",
+   "kode_kecamatan": "31.71.07",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.07.1004",
+   "kelurahan": "Petamburan",
+   "kecamatan": "Tanah Abang",
+   "kode_kecamatan": "31.71.07",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.07.1005",
+   "kelurahan": "Kebon Melati",
+   "kecamatan": "Tanah Abang",
+   "kode_kecamatan": "31.71.07",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.07.1006",
+   "kelurahan": "Kebon Kacang",
+   "kecamatan": "Tanah Abang",
+   "kode_kecamatan": "31.71.07",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.07.1007",
+   "kelurahan": "Kampung Bali",
+   "kecamatan": "Tanah Abang",
+   "kode_kecamatan": "31.71.07",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.08.1001",
+   "kelurahan": "Johar Baru",
+   "kecamatan": "Johar Baru",
+   "kode_kecamatan": "31.71.08",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.08.1002",
+   "kelurahan": "Kampung Rawa",
+   "kecamatan": "Johar Baru",
+   "kode_kecamatan": "31.71.08",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.08.1003",
+   "kelurahan": "Galur",
+   "kecamatan": "Johar Baru",
+   "kode_kecamatan": "31.71.08",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.71.08.1004",
+   "kelurahan": "Tanah Tinggi",
+   "kecamatan": "Johar Baru",
+   "kode_kecamatan": "31.71.08",
+   "kota": "Kota Administrasi Jakarta Pusat",
+   "kode_kota": "31.71"
+  },
+  {
+   "kode": "31.72.01.1001",
+   "kelurahan": "Penjaringan",
+   "kecamatan": "Penjaringan",
+   "kode_kecamatan": "31.72.01",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.01.1002",
+   "kelurahan": "Kamal Muara",
+   "kecamatan": "Penjaringan",
+   "kode_kecamatan": "31.72.01",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.01.1003",
+   "kelurahan": "Kapuk Muara",
+   "kecamatan": "Penjaringan",
+   "kode_kecamatan": "31.72.01",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.01.1004",
+   "kelurahan": "Pejagalan",
+   "kecamatan": "Penjaringan",
+   "kode_kecamatan": "31.72.01",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.01.1005",
+   "kelurahan": "Pluit",
+   "kecamatan": "Penjaringan",
+   "kode_kecamatan": "31.72.01",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.02.1001",
+   "kelurahan": "Tanjung Priok",
+   "kecamatan": "Tanjung Priok",
+   "kode_kecamatan": "31.72.02",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.02.1002",
+   "kelurahan": "Sunter Jaya",
+   "kecamatan": "Tanjung Priok",
+   "kode_kecamatan": "31.72.02",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.02.1003",
+   "kelurahan": "Papanggo",
+   "kecamatan": "Tanjung Priok",
+   "kode_kecamatan": "31.72.02",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.02.1004",
+   "kelurahan": "Sungai Bambu",
+   "kecamatan": "Tanjung Priok",
+   "kode_kecamatan": "31.72.02",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.02.1005",
+   "kelurahan": "Kebon Bawang",
+   "kecamatan": "Tanjung Priok",
+   "kode_kecamatan": "31.72.02",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.02.1006",
+   "kelurahan": "Sunter Agung",
+   "kecamatan": "Tanjung Priok",
+   "kode_kecamatan": "31.72.02",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.02.1007",
+   "kelurahan": "Warakas",
+   "kecamatan": "Tanjung Priok",
+   "kode_kecamatan": "31.72.02",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.03.1001",
+   "kelurahan": "Koja",
+   "kecamatan": "Koja",
+   "kode_kecamatan": "31.72.03",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.03.1002",
+   "kelurahan": "Tugu Utara",
+   "kecamatan": "Koja",
+   "kode_kecamatan": "31.72.03",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.03.1003",
+   "kelurahan": "Lagoa",
+   "kecamatan": "Koja",
+   "kode_kecamatan": "31.72.03",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.03.1004",
+   "kelurahan": "Rawa Badak Utara",
+   "kecamatan": "Koja",
+   "kode_kecamatan": "31.72.03",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.03.1005",
+   "kelurahan": "Tugu Selatan",
+   "kecamatan": "Koja",
+   "kode_kecamatan": "31.72.03",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.03.1006",
+   "kelurahan": "Rawa Badak Selatan",
+   "kecamatan": "Koja",
+   "kode_kecamatan": "31.72.03",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.04.1001",
+   "kelurahan": "Cilincing",
+   "kecamatan": "Cilincing",
+   "kode_kecamatan": "31.72.04",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.04.1002",
+   "kelurahan": "Sukapura",
+   "kecamatan": "Cilincing",
+   "kode_kecamatan": "31.72.04",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.04.1003",
+   "kelurahan": "Marunda",
+   "kecamatan": "Cilincing",
+   "kode_kecamatan": "31.72.04",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.04.1004",
+   "kelurahan": "Kalibaru",
+   "kecamatan": "Cilincing",
+   "kode_kecamatan": "31.72.04",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.04.1005",
+   "kelurahan": "Semper Timur",
+   "kecamatan": "Cilincing",
+   "kode_kecamatan": "31.72.04",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.04.1006",
+   "kelurahan": "Rorotan",
+   "kecamatan": "Cilincing",
+   "kode_kecamatan": "31.72.04",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.04.1007",
+   "kelurahan": "Semper Barat",
+   "kecamatan": "Cilincing",
+   "kode_kecamatan": "31.72.04",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.05.1001",
+   "kelurahan": "Pademangan Timur",
+   "kecamatan": "Pademangan",
+   "kode_kecamatan": "31.72.05",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.05.1002",
+   "kelurahan": "Pademangan Barat",
+   "kecamatan": "Pademangan",
+   "kode_kecamatan": "31.72.05",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.05.1003",
+   "kelurahan": "Ancol",
+   "kecamatan": "Pademangan",
+   "kode_kecamatan": "31.72.05",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.06.1001",
+   "kelurahan": "Kelapa Gading Timur",
+   "kecamatan": "Kelapa Gading",
+   "kode_kecamatan": "31.72.06",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.06.1002",
+   "kelurahan": "Pegangsaan Dua",
+   "kecamatan": "Kelapa Gading",
+   "kode_kecamatan": "31.72.06",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.72.06.1003",
+   "kelurahan": "Kelapa Gading Barat",
+   "kecamatan": "Kelapa Gading",
+   "kode_kecamatan": "31.72.06",
+   "kota": "Kota Administrasi Jakarta Utara",
+   "kode_kota": "31.72"
+  },
+  {
+   "kode": "31.73.01.1001",
+   "kelurahan": "Cengkareng Barat",
+   "kecamatan": "Cengkareng",
+   "kode_kecamatan": "31.73.01",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.01.1002",
+   "kelurahan": "Duri Kosambi",
+   "kecamatan": "Cengkareng",
+   "kode_kecamatan": "31.73.01",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.01.1003",
+   "kelurahan": "Rawa Buaya",
+   "kecamatan": "Cengkareng",
+   "kode_kecamatan": "31.73.01",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.01.1004",
+   "kelurahan": "Kedaung Kali Angke",
+   "kecamatan": "Cengkareng",
+   "kode_kecamatan": "31.73.01",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.01.1005",
+   "kelurahan": "Kapuk",
+   "kecamatan": "Cengkareng",
+   "kode_kecamatan": "31.73.01",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.01.1006",
+   "kelurahan": "Cengkareng Timur",
+   "kecamatan": "Cengkareng",
+   "kode_kecamatan": "31.73.01",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.02.1001",
+   "kelurahan": "Grogol",
+   "kecamatan": "Grogol Petamburan",
+   "kode_kecamatan": "31.73.02",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.02.1002",
+   "kelurahan": "Tanjung Duren Utara",
+   "kecamatan": "Grogol Petamburan",
+   "kode_kecamatan": "31.73.02",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.02.1003",
+   "kelurahan": "Tomang",
+   "kecamatan": "Grogol Petamburan",
+   "kode_kecamatan": "31.73.02",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.02.1004",
+   "kelurahan": "Jelambar",
+   "kecamatan": "Grogol Petamburan",
+   "kode_kecamatan": "31.73.02",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.02.1005",
+   "kelurahan": "Tanjung Duren Selatan",
+   "kecamatan": "Grogol Petamburan",
+   "kode_kecamatan": "31.73.02",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.02.1006",
+   "kelurahan": "Jelambar Baru",
+   "kecamatan": "Grogol Petamburan",
+   "kode_kecamatan": "31.73.02",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.02.1007",
+   "kelurahan": "Wijaya Kusuma",
+   "kecamatan": "Grogol Petamburan",
+   "kode_kecamatan": "31.73.02",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.03.1001",
+   "kelurahan": "Taman Sari",
+   "kecamatan": "Taman Sari",
+   "kode_kecamatan": "31.73.03",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.03.1002",
+   "kelurahan": "Krukut",
+   "kecamatan": "Taman Sari",
+   "kode_kecamatan": "31.73.03",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.03.1003",
+   "kelurahan": "Maphar",
+   "kecamatan": "Taman Sari",
+   "kode_kecamatan": "31.73.03",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.03.1004",
+   "kelurahan": "Tangki",
+   "kecamatan": "Taman Sari",
+   "kode_kecamatan": "31.73.03",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.03.1005",
+   "kelurahan": "Mangga Besar",
+   "kecamatan": "Taman Sari",
+   "kode_kecamatan": "31.73.03",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.03.1006",
+   "kelurahan": "Keagungan",
+   "kecamatan": "Taman Sari",
+   "kode_kecamatan": "31.73.03",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.03.1007",
+   "kelurahan": "Glodok",
+   "kecamatan": "Taman Sari",
+   "kode_kecamatan": "31.73.03",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.03.1008",
+   "kelurahan": "Pinangsia",
+   "kecamatan": "Taman Sari",
+   "kode_kecamatan": "31.73.03",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.04.1001",
+   "kelurahan": "Tambora",
+   "kecamatan": "Tambora",
+   "kode_kecamatan": "31.73.04",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.04.1002",
+   "kelurahan": "Kali Anyar",
+   "kecamatan": "Tambora",
+   "kode_kecamatan": "31.73.04",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.04.1003",
+   "kelurahan": "Duri Utara",
+   "kecamatan": "Tambora",
+   "kode_kecamatan": "31.73.04",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.04.1004",
+   "kelurahan": "Tanah Sereal",
+   "kecamatan": "Tambora",
+   "kode_kecamatan": "31.73.04",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.04.1005",
+   "kelurahan": "Krendang",
+   "kecamatan": "Tambora",
+   "kode_kecamatan": "31.73.04",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.04.1006",
+   "kelurahan": "Jembatan Besi",
+   "kecamatan": "Tambora",
+   "kode_kecamatan": "31.73.04",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.04.1007",
+   "kelurahan": "Angke",
+   "kecamatan": "Tambora",
+   "kode_kecamatan": "31.73.04",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.04.1008",
+   "kelurahan": "Jembatan Lima",
+   "kecamatan": "Tambora",
+   "kode_kecamatan": "31.73.04",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.04.1009",
+   "kelurahan": "Pekojan",
+   "kecamatan": "Tambora",
+   "kode_kecamatan": "31.73.04",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.04.1010",
+   "kelurahan": "Roa Malaka",
+   "kecamatan": "Tambora",
+   "kode_kecamatan": "31.73.04",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.04.1011",
+   "kelurahan": "Duri Selatan",
+   "kecamatan": "Tambora",
+   "kode_kecamatan": "31.73.04",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.05.1001",
+   "kelurahan": "Kebon Jeruk",
+   "kecamatan": "Kebon Jeruk",
+   "kode_kecamatan": "31.73.05",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.05.1002",
+   "kelurahan": "Sukabumi Utara",
+   "kecamatan": "Kebon Jeruk",
+   "kode_kecamatan": "31.73.05",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.05.1003",
+   "kelurahan": "Sukabumi Selatan",
+   "kecamatan": "Kebon Jeruk",
+   "kode_kecamatan": "31.73.05",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.05.1004",
+   "kelurahan": "Kelapa Dua",
+   "kecamatan": "Kebon Jeruk",
+   "kode_kecamatan": "31.73.05",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.05.1005",
+   "kelurahan": "Duri Kepa",
+   "kecamatan": "Kebon Jeruk",
+   "kode_kecamatan": "31.73.05",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.05.1006",
+   "kelurahan": "Kedoya Utara",
+   "kecamatan": "Kebon Jeruk",
+   "kode_kecamatan": "31.73.05",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.05.1007",
+   "kelurahan": "Kedoya Selatan",
+   "kecamatan": "Kebon Jeruk",
+   "kode_kecamatan": "31.73.05",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.06.1001",
+   "kelurahan": "Kalideres",
+   "kecamatan": "Kalideres",
+   "kode_kecamatan": "31.73.06",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.06.1002",
+   "kelurahan": "Semanan",
+   "kecamatan": "Kalideres",
+   "kode_kecamatan": "31.73.06",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.06.1003",
+   "kelurahan": "Tegal Alur",
+   "kecamatan": "Kalideres",
+   "kode_kecamatan": "31.73.06",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.06.1004",
+   "kelurahan": "Kamal",
+   "kecamatan": "Kalideres",
+   "kode_kecamatan": "31.73.06",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.06.1005",
+   "kelurahan": "Pegadungan",
+   "kecamatan": "Kalideres",
+   "kode_kecamatan": "31.73.06",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.07.1001",
+   "kelurahan": "Palmerah",
+   "kecamatan": "Pal Merah",
+   "kode_kecamatan": "31.73.07",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.07.1002",
+   "kelurahan": "Slipi",
+   "kecamatan": "Pal Merah",
+   "kode_kecamatan": "31.73.07",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.07.1003",
+   "kelurahan": "Kota Bambu Utara",
+   "kecamatan": "Pal Merah",
+   "kode_kecamatan": "31.73.07",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.07.1004",
+   "kelurahan": "Jatipulo",
+   "kecamatan": "Pal Merah",
+   "kode_kecamatan": "31.73.07",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.07.1005",
+   "kelurahan": "Kemanggisan",
+   "kecamatan": "Pal Merah",
+   "kode_kecamatan": "31.73.07",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.07.1006",
+   "kelurahan": "Kota Bambu Selatan",
+   "kecamatan": "Pal Merah",
+   "kode_kecamatan": "31.73.07",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.08.1001",
+   "kelurahan": "Kembangan Utara",
+   "kecamatan": "Kembangan",
+   "kode_kecamatan": "31.73.08",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.08.1002",
+   "kelurahan": "Meruya Utara",
+   "kecamatan": "Kembangan",
+   "kode_kecamatan": "31.73.08",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.08.1003",
+   "kelurahan": "Meruya Selatan",
+   "kecamatan": "Kembangan",
+   "kode_kecamatan": "31.73.08",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.08.1004",
+   "kelurahan": "Srengseng",
+   "kecamatan": "Kembangan",
+   "kode_kecamatan": "31.73.08",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.08.1005",
+   "kelurahan": "Joglo",
+   "kecamatan": "Kembangan",
+   "kode_kecamatan": "31.73.08",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.73.08.1006",
+   "kelurahan": "Kembangan Selatan",
+   "kecamatan": "Kembangan",
+   "kode_kecamatan": "31.73.08",
+   "kota": "Kota Administrasi Jakarta Barat",
+   "kode_kota": "31.73"
+  },
+  {
+   "kode": "31.74.01.1001",
+   "kelurahan": "Tebet Timur",
+   "kecamatan": "Tebet",
+   "kode_kecamatan": "31.74.01",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.01.1002",
+   "kelurahan": "Tebet Barat",
+   "kecamatan": "Tebet",
+   "kode_kecamatan": "31.74.01",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.01.1003",
+   "kelurahan": "Menteng Dalam",
+   "kecamatan": "Tebet",
+   "kode_kecamatan": "31.74.01",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.01.1004",
+   "kelurahan": "Kebon Baru",
+   "kecamatan": "Tebet",
+   "kode_kecamatan": "31.74.01",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.01.1005",
+   "kelurahan": "Bukit Duri",
+   "kecamatan": "Tebet",
+   "kode_kecamatan": "31.74.01",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.01.1006",
+   "kelurahan": "Manggarai Selatan",
+   "kecamatan": "Tebet",
+   "kode_kecamatan": "31.74.01",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.01.1007",
+   "kelurahan": "Manggarai",
+   "kecamatan": "Tebet",
+   "kode_kecamatan": "31.74.01",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.02.1001",
+   "kelurahan": "Setia Budi",
+   "kecamatan": "Setiabudi",
+   "kode_kecamatan": "31.74.02",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.02.1002",
+   "kelurahan": "Karet Semanggi",
+   "kecamatan": "Setiabudi",
+   "kode_kecamatan": "31.74.02",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.02.1003",
+   "kelurahan": "Karet Kuningan",
+   "kecamatan": "Setiabudi",
+   "kode_kecamatan": "31.74.02",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.02.1004",
+   "kelurahan": "Karet",
+   "kecamatan": "Setiabudi",
+   "kode_kecamatan": "31.74.02",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.02.1005",
+   "kelurahan": "Menteng Atas",
+   "kecamatan": "Setiabudi",
+   "kode_kecamatan": "31.74.02",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.02.1006",
+   "kelurahan": "Pasar Manggis",
+   "kecamatan": "Setiabudi",
+   "kode_kecamatan": "31.74.02",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.02.1007",
+   "kelurahan": "Guntur",
+   "kecamatan": "Setiabudi",
+   "kode_kecamatan": "31.74.02",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.02.1008",
+   "kelurahan": "Kuningan Timur",
+   "kecamatan": "Setiabudi",
+   "kode_kecamatan": "31.74.02",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.03.1001",
+   "kelurahan": "Mampang Prapatan",
+   "kecamatan": "Mampang Prapatan",
+   "kode_kecamatan": "31.74.03",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.03.1002",
+   "kelurahan": "Bangka",
+   "kecamatan": "Mampang Prapatan",
+   "kode_kecamatan": "31.74.03",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.03.1003",
+   "kelurahan": "Pela Mampang",
+   "kecamatan": "Mampang Prapatan",
+   "kode_kecamatan": "31.74.03",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.03.1004",
+   "kelurahan": "Tegal Parang",
+   "kecamatan": "Mampang Prapatan",
+   "kode_kecamatan": "31.74.03",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.03.1005",
+   "kelurahan": "Kuningan Barat",
+   "kecamatan": "Mampang Prapatan",
+   "kode_kecamatan": "31.74.03",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.04.1001",
+   "kelurahan": "Pasar Minggu",
+   "kecamatan": "Pasar Minggu",
+   "kode_kecamatan": "31.74.04",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.04.1002",
+   "kelurahan": "Jati Padang",
+   "kecamatan": "Pasar Minggu",
+   "kode_kecamatan": "31.74.04",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.04.1003",
+   "kelurahan": "Cilandak Timur",
+   "kecamatan": "Pasar Minggu",
+   "kode_kecamatan": "31.74.04",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.04.1004",
+   "kelurahan": "Ragunan",
+   "kecamatan": "Pasar Minggu",
+   "kode_kecamatan": "31.74.04",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.04.1005",
+   "kelurahan": "Pejaten Timur",
+   "kecamatan": "Pasar Minggu",
+   "kode_kecamatan": "31.74.04",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.04.1006",
+   "kelurahan": "Pejaten Barat",
+   "kecamatan": "Pasar Minggu",
+   "kode_kecamatan": "31.74.04",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.04.1007",
+   "kelurahan": "Kebagusan",
+   "kecamatan": "Pasar Minggu",
+   "kode_kecamatan": "31.74.04",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.05.1001",
+   "kelurahan": "Kebayoran Lama Utara",
+   "kecamatan": "Kebayoran Lama",
+   "kode_kecamatan": "31.74.05",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.05.1002",
+   "kelurahan": "Pondok Pinang",
+   "kecamatan": "Kebayoran Lama",
+   "kode_kecamatan": "31.74.05",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.05.1003",
+   "kelurahan": "Cipulir",
+   "kecamatan": "Kebayoran Lama",
+   "kode_kecamatan": "31.74.05",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.05.1004",
+   "kelurahan": "Grogol Utara",
+   "kecamatan": "Kebayoran Lama",
+   "kode_kecamatan": "31.74.05",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.05.1005",
+   "kelurahan": "Grogol Selatan",
+   "kecamatan": "Kebayoran Lama",
+   "kode_kecamatan": "31.74.05",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.05.1006",
+   "kelurahan": "Kebayoran Lama Selatan",
+   "kecamatan": "Kebayoran Lama",
+   "kode_kecamatan": "31.74.05",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.06.1001",
+   "kelurahan": "Cilandak Barat",
+   "kecamatan": "Cilandak",
+   "kode_kecamatan": "31.74.06",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.06.1002",
+   "kelurahan": "Lebak Bulus",
+   "kecamatan": "Cilandak",
+   "kode_kecamatan": "31.74.06",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.06.1003",
+   "kelurahan": "Pondok Labu",
+   "kecamatan": "Cilandak",
+   "kode_kecamatan": "31.74.06",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.06.1004",
+   "kelurahan": "Gandaria Selatan",
+   "kecamatan": "Cilandak",
+   "kode_kecamatan": "31.74.06",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.06.1005",
+   "kelurahan": "Cipete Selatan",
+   "kecamatan": "Cilandak",
+   "kode_kecamatan": "31.74.06",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.07.1001",
+   "kelurahan": "Melawai",
+   "kecamatan": "Kebayoran Baru",
+   "kode_kecamatan": "31.74.07",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.07.1002",
+   "kelurahan": "Gunung",
+   "kecamatan": "Kebayoran Baru",
+   "kode_kecamatan": "31.74.07",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.07.1003",
+   "kelurahan": "Kramat Pela",
+   "kecamatan": "Kebayoran Baru",
+   "kode_kecamatan": "31.74.07",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.07.1004",
+   "kelurahan": "Selong",
+   "kecamatan": "Kebayoran Baru",
+   "kode_kecamatan": "31.74.07",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.07.1005",
+   "kelurahan": "Rawa Barat",
+   "kecamatan": "Kebayoran Baru",
+   "kode_kecamatan": "31.74.07",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.07.1006",
+   "kelurahan": "Senayan",
+   "kecamatan": "Kebayoran Baru",
+   "kode_kecamatan": "31.74.07",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.07.1007",
+   "kelurahan": "Pulo",
+   "kecamatan": "Kebayoran Baru",
+   "kode_kecamatan": "31.74.07",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.07.1008",
+   "kelurahan": "Petogogan",
+   "kecamatan": "Kebayoran Baru",
+   "kode_kecamatan": "31.74.07",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.07.1009",
+   "kelurahan": "Gandaria Utara",
+   "kecamatan": "Kebayoran Baru",
+   "kode_kecamatan": "31.74.07",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.07.1010",
+   "kelurahan": "Cipete Utara",
+   "kecamatan": "Kebayoran Baru",
+   "kode_kecamatan": "31.74.07",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.08.1001",
+   "kelurahan": "Pancoran",
+   "kecamatan": "Pancoran",
+   "kode_kecamatan": "31.74.08",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.08.1002",
+   "kelurahan": "Kalibata",
+   "kecamatan": "Pancoran",
+   "kode_kecamatan": "31.74.08",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.08.1003",
+   "kelurahan": "Rawajati",
+   "kecamatan": "Pancoran",
+   "kode_kecamatan": "31.74.08",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.08.1004",
+   "kelurahan": "Duren Tiga",
+   "kecamatan": "Pancoran",
+   "kode_kecamatan": "31.74.08",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.08.1005",
+   "kelurahan": "Pengadegan",
+   "kecamatan": "Pancoran",
+   "kode_kecamatan": "31.74.08",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.08.1006",
+   "kelurahan": "Cikoko",
+   "kecamatan": "Pancoran",
+   "kode_kecamatan": "31.74.08",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.09.1001",
+   "kelurahan": "Jagakarsa",
+   "kecamatan": "Jagakarsa",
+   "kode_kecamatan": "31.74.09",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.09.1002",
+   "kelurahan": "Srengseng Sawah",
+   "kecamatan": "Jagakarsa",
+   "kode_kecamatan": "31.74.09",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.09.1003",
+   "kelurahan": "Ciganjur",
+   "kecamatan": "Jagakarsa",
+   "kode_kecamatan": "31.74.09",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.09.1004",
+   "kelurahan": "Lenteng Agung",
+   "kecamatan": "Jagakarsa",
+   "kode_kecamatan": "31.74.09",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.09.1005",
+   "kelurahan": "Tanjung Barat",
+   "kecamatan": "Jagakarsa",
+   "kode_kecamatan": "31.74.09",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.09.1006",
+   "kelurahan": "Cipedak",
+   "kecamatan": "Jagakarsa",
+   "kode_kecamatan": "31.74.09",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.10.1001",
+   "kelurahan": "Pesanggrahan",
+   "kecamatan": "Pesanggrahan",
+   "kode_kecamatan": "31.74.10",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.10.1002",
+   "kelurahan": "Bintaro",
+   "kecamatan": "Pesanggrahan",
+   "kode_kecamatan": "31.74.10",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.10.1003",
+   "kelurahan": "Petukangan Utara",
+   "kecamatan": "Pesanggrahan",
+   "kode_kecamatan": "31.74.10",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.10.1004",
+   "kelurahan": "Petukangan Selatan",
+   "kecamatan": "Pesanggrahan",
+   "kode_kecamatan": "31.74.10",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.74.10.1005",
+   "kelurahan": "Ulujami",
+   "kecamatan": "Pesanggrahan",
+   "kode_kecamatan": "31.74.10",
+   "kota": "Kota Administrasi Jakarta Selatan",
+   "kode_kota": "31.74"
+  },
+  {
+   "kode": "31.75.01.1001",
+   "kelurahan": "Pisangan Baru",
+   "kecamatan": "Matraman",
+   "kode_kecamatan": "31.75.01",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.01.1002",
+   "kelurahan": "Utan Kayu Utara",
+   "kecamatan": "Matraman",
+   "kode_kecamatan": "31.75.01",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.01.1003",
+   "kelurahan": "Kayu Manis",
+   "kecamatan": "Matraman",
+   "kode_kecamatan": "31.75.01",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.01.1004",
+   "kelurahan": "Palmeriam",
+   "kecamatan": "Matraman",
+   "kode_kecamatan": "31.75.01",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.01.1005",
+   "kelurahan": "Kebon Manggis",
+   "kecamatan": "Matraman",
+   "kode_kecamatan": "31.75.01",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.01.1006",
+   "kelurahan": "Utan Kayu Selatan",
+   "kecamatan": "Matraman",
+   "kode_kecamatan": "31.75.01",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.02.1001",
+   "kelurahan": "Pulo Gadung",
+   "kecamatan": "Pulogadung",
+   "kode_kecamatan": "31.75.02",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.02.1002",
+   "kelurahan": "Pisangan Timur",
+   "kecamatan": "Pulogadung",
+   "kode_kecamatan": "31.75.02",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.02.1003",
+   "kelurahan": "Cipinang",
+   "kecamatan": "Pulogadung",
+   "kode_kecamatan": "31.75.02",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.02.1004",
+   "kelurahan": "Jatinegara Kaum",
+   "kecamatan": "Pulogadung",
+   "kode_kecamatan": "31.75.02",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.02.1005",
+   "kelurahan": "Rawamangun",
+   "kecamatan": "Pulogadung",
+   "kode_kecamatan": "31.75.02",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.02.1006",
+   "kelurahan": "Kayu Putih",
+   "kecamatan": "Pulogadung",
+   "kode_kecamatan": "31.75.02",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.02.1007",
+   "kelurahan": "Jati",
+   "kecamatan": "Pulogadung",
+   "kode_kecamatan": "31.75.02",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.03.1001",
+   "kelurahan": "Kampung Melayu",
+   "kecamatan": "Jatinegara",
+   "kode_kecamatan": "31.75.03",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.03.1002",
+   "kelurahan": "Bidara Cina",
+   "kecamatan": "Jatinegara",
+   "kode_kecamatan": "31.75.03",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.03.1003",
+   "kelurahan": "Bali Mester",
+   "kecamatan": "Jatinegara",
+   "kode_kecamatan": "31.75.03",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.03.1004",
+   "kelurahan": "Rawa Bunga",
+   "kecamatan": "Jatinegara",
+   "kode_kecamatan": "31.75.03",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.03.1005",
+   "kelurahan": "Cipinang Cempedak",
+   "kecamatan": "Jatinegara",
+   "kode_kecamatan": "31.75.03",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.03.1006",
+   "kelurahan": "Cipinang Muara",
+   "kecamatan": "Jatinegara",
+   "kode_kecamatan": "31.75.03",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.03.1007",
+   "kelurahan": "Cipinang Besar Selatan",
+   "kecamatan": "Jatinegara",
+   "kode_kecamatan": "31.75.03",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.03.1008",
+   "kelurahan": "Cipinang Besar Utara",
+   "kecamatan": "Jatinegara",
+   "kode_kecamatan": "31.75.03",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.04.1001",
+   "kelurahan": "Kramatjati",
+   "kecamatan": "Kramatjati",
+   "kode_kecamatan": "31.75.04",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.04.1002",
+   "kelurahan": "Tengah",
+   "kecamatan": "Kramatjati",
+   "kode_kecamatan": "31.75.04",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.04.1003",
+   "kelurahan": "Dukuh",
+   "kecamatan": "Kramatjati",
+   "kode_kecamatan": "31.75.04",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.04.1004",
+   "kelurahan": "Batu Ampar",
+   "kecamatan": "Kramatjati",
+   "kode_kecamatan": "31.75.04",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.04.1005",
+   "kelurahan": "Balekambang",
+   "kecamatan": "Kramatjati",
+   "kode_kecamatan": "31.75.04",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.04.1006",
+   "kelurahan": "Cililitan",
+   "kecamatan": "Kramatjati",
+   "kode_kecamatan": "31.75.04",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.04.1007",
+   "kelurahan": "Cawang",
+   "kecamatan": "Kramatjati",
+   "kode_kecamatan": "31.75.04",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.05.1001",
+   "kelurahan": "Gedong",
+   "kecamatan": "Pasar Rebo",
+   "kode_kecamatan": "31.75.05",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.05.1002",
+   "kelurahan": "Baru",
+   "kecamatan": "Pasar Rebo",
+   "kode_kecamatan": "31.75.05",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.05.1003",
+   "kelurahan": "Cijantung",
+   "kecamatan": "Pasar Rebo",
+   "kode_kecamatan": "31.75.05",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.05.1004",
+   "kelurahan": "Kalisari",
+   "kecamatan": "Pasar Rebo",
+   "kode_kecamatan": "31.75.05",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.05.1005",
+   "kelurahan": "Pekayon",
+   "kecamatan": "Pasar Rebo",
+   "kode_kecamatan": "31.75.05",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.06.1001",
+   "kelurahan": "Jatinegara",
+   "kecamatan": "Cakung",
+   "kode_kecamatan": "31.75.06",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.06.1002",
+   "kelurahan": "Rawa Terate",
+   "kecamatan": "Cakung",
+   "kode_kecamatan": "31.75.06",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.06.1003",
+   "kelurahan": "Penggilingan",
+   "kecamatan": "Cakung",
+   "kode_kecamatan": "31.75.06",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.06.1004",
+   "kelurahan": "Cakung Timur",
+   "kecamatan": "Cakung",
+   "kode_kecamatan": "31.75.06",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.06.1005",
+   "kelurahan": "Pulo Gebang",
+   "kecamatan": "Cakung",
+   "kode_kecamatan": "31.75.06",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.06.1006",
+   "kelurahan": "Ujung Menteng",
+   "kecamatan": "Cakung",
+   "kode_kecamatan": "31.75.06",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.06.1007",
+   "kelurahan": "Cakung Barat",
+   "kecamatan": "Cakung",
+   "kode_kecamatan": "31.75.06",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.07.1001",
+   "kelurahan": "Duren Sawit",
+   "kecamatan": "Duren Sawit",
+   "kode_kecamatan": "31.75.07",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.07.1002",
+   "kelurahan": "Pondok Bambu",
+   "kecamatan": "Duren Sawit",
+   "kode_kecamatan": "31.75.07",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.07.1003",
+   "kelurahan": "Klender",
+   "kecamatan": "Duren Sawit",
+   "kode_kecamatan": "31.75.07",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.07.1004",
+   "kelurahan": "Pondok Kelapa",
+   "kecamatan": "Duren Sawit",
+   "kode_kecamatan": "31.75.07",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.07.1005",
+   "kelurahan": "Malaka Sari",
+   "kecamatan": "Duren Sawit",
+   "kode_kecamatan": "31.75.07",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.07.1006",
+   "kelurahan": "Malaka Jaya",
+   "kecamatan": "Duren Sawit",
+   "kode_kecamatan": "31.75.07",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.07.1007",
+   "kelurahan": "Pondok Kopi",
+   "kecamatan": "Duren Sawit",
+   "kode_kecamatan": "31.75.07",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.08.1001",
+   "kelurahan": "Makasar",
+   "kecamatan": "Makasar",
+   "kode_kecamatan": "31.75.08",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.08.1002",
+   "kelurahan": "Pinangranti",
+   "kecamatan": "Makasar",
+   "kode_kecamatan": "31.75.08",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.08.1003",
+   "kelurahan": "Kebon Pala",
+   "kecamatan": "Makasar",
+   "kode_kecamatan": "31.75.08",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.08.1004",
+   "kelurahan": "Halim Perdana Kusuma",
+   "kecamatan": "Makasar",
+   "kode_kecamatan": "31.75.08",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.08.1005",
+   "kelurahan": "Cipinang Melayu",
+   "kecamatan": "Makasar",
+   "kode_kecamatan": "31.75.08",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.09.1001",
+   "kelurahan": "Ciracas",
+   "kecamatan": "Ciracas",
+   "kode_kecamatan": "31.75.09",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.09.1002",
+   "kelurahan": "Cibubur",
+   "kecamatan": "Ciracas",
+   "kode_kecamatan": "31.75.09",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.09.1003",
+   "kelurahan": "Kelapa Dua Wetan",
+   "kecamatan": "Ciracas",
+   "kode_kecamatan": "31.75.09",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.09.1004",
+   "kelurahan": "Susukan",
+   "kecamatan": "Ciracas",
+   "kode_kecamatan": "31.75.09",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.09.1005",
+   "kelurahan": "Rambutan",
+   "kecamatan": "Ciracas",
+   "kode_kecamatan": "31.75.09",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.10.1001",
+   "kelurahan": "Cipayung",
+   "kecamatan": "Cipayung",
+   "kode_kecamatan": "31.75.10",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.10.1002",
+   "kelurahan": "Cilangkap",
+   "kecamatan": "Cipayung",
+   "kode_kecamatan": "31.75.10",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.10.1003",
+   "kelurahan": "Pondok Ranggon",
+   "kecamatan": "Cipayung",
+   "kode_kecamatan": "31.75.10",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.10.1004",
+   "kelurahan": "Munjul",
+   "kecamatan": "Cipayung",
+   "kode_kecamatan": "31.75.10",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.10.1005",
+   "kelurahan": "Setu",
+   "kecamatan": "Cipayung",
+   "kode_kecamatan": "31.75.10",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.10.1006",
+   "kelurahan": "Bambu Apus",
+   "kecamatan": "Cipayung",
+   "kode_kecamatan": "31.75.10",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.10.1007",
+   "kelurahan": "Lubang Buaya",
+   "kecamatan": "Cipayung",
+   "kode_kecamatan": "31.75.10",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  },
+  {
+   "kode": "31.75.10.1008",
+   "kelurahan": "Ceger",
+   "kecamatan": "Cipayung",
+   "kode_kecamatan": "31.75.10",
+   "kota": "Kota Administrasi Jakarta Timur",
+   "kode_kota": "31.75"
+  }
+ ]
+}
