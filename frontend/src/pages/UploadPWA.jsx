@@ -55,6 +55,7 @@ export default function UploadPWA() {
   const [wilayah, setWilayah]           = useState([])   // [{kode, kelurahan, kecamatan, kota}]
   const [wilayahError, setWilayahError] = useState(false)
   const [areaSearch, setAreaSearch]     = useState('')
+  const [areaOpen, setAreaOpen]         = useState(false)
 
   useEffect(() => {
     fetchWithRetry('/api/wilayah/kelurahan')
@@ -66,19 +67,56 @@ export default function UploadPWA() {
   const selectedArea = wilayah.find(w => w.kode === kelurahan)
   const kecamatan = selectedArea ? `${selectedArea.kecamatan}, ${shortKota(selectedArea.kota)}` : ''
 
-  // Hasil pencarian, dikelompokkan per kecamatan untuk <optgroup>.
-  const areaGroups = useMemo(() => {
+  // Saran: nama kelurahan yang diawali teks pencarian dulu, lalu yang memuatnya,
+  // lalu kelurahan di kecamatan yang namanya cocok. Maksimal 8.
+  const MAX_SUGGESTIONS = 8
+  const suggestions = useMemo(() => {
     const q = areaSearch.trim().toLowerCase()
-    const groups = new Map()
-    for (const w of wilayah) {
-      const match = !q || w.kelurahan.toLowerCase().includes(q) || w.kecamatan.toLowerCase().includes(q)
-      if (!match && w.kode !== kelurahan) continue
-      const key = `Kec. ${w.kecamatan} — ${shortKota(w.kota)}`
-      if (!groups.has(key)) groups.set(key, [])
-      groups.get(key).push(w)
+    if (!q) return []
+    const rank = (w) => {
+      const kel = w.kelurahan.toLowerCase()
+      if (kel.startsWith(q)) return 0
+      if (kel.includes(q)) return 1
+      if (w.kecamatan.toLowerCase().includes(q)) return 2
+      return -1
     }
-    return [...groups.entries()]
-  }, [wilayah, areaSearch, kelurahan])
+    return wilayah
+      .map(w => [rank(w), w])
+      .filter(([r]) => r >= 0)
+      .sort((a, b) => a[0] - b[0] || a[1].kelurahan.localeCompare(b[1].kelurahan))
+      .map(([, w]) => w)
+  }, [wilayah, areaSearch])
+
+  const selectArea = (w) => {
+    setKelurahan(w.kode)
+    setAreaSearch(w.kelurahan)
+    setAreaOpen(false)
+    setFieldErrors(p => ({ ...p, kelurahan: null }))
+  }
+
+  const onAreaInput = (value) => {
+    setAreaSearch(value)
+    setKelurahan('')          // mengubah teks = pilihan lama batal
+    setAreaOpen(true)
+  }
+
+  const onAreaKeyDown = (e) => {
+    if (e.key === 'Enter' && suggestions.length > 0) {
+      e.preventDefault()
+      selectArea(suggestions[0])
+    } else if (e.key === 'Escape') {
+      setAreaOpen(false)
+    }
+  }
+
+  // Kalau teks yang diketik persis satu nama kelurahan, pilih otomatis saat keluar dari kotak.
+  const onAreaBlur = () => {
+    setAreaOpen(false)
+    if (!kelurahan) {
+      const exact = wilayah.filter(w => w.kelurahan.toLowerCase() === areaSearch.trim().toLowerCase())
+      if (exact.length === 1) selectArea(exact[0])
+    }
+  }
 
   const useMyLocation = () => {
     if (!navigator.geolocation) {
@@ -311,32 +349,48 @@ export default function UploadPWA() {
 
             <div className="form-group">
               <label className="form-label">Kelurahan <span className="required">*</span></label>
-              <input
-                className="form-input"
-                type="search"
-                value={areaSearch}
-                onChange={e => setAreaSearch(e.target.value)}
-                placeholder="Cari nama kelurahan atau kecamatan..."
-                disabled={wilayah.length === 0}
-                style={{ marginBottom: 6 }}
-              />
-              <select
-                className={`form-input ${fieldErrors.kelurahan ? 'input-error' : ''}`}
-                value={kelurahan}
-                onChange={e => { setKelurahan(e.target.value); setFieldErrors(p => ({ ...p, kelurahan: null })) }}
-                disabled={wilayah.length === 0}
-              >
-                <option value="">
-                  {wilayahError ? 'Gagal memuat daftar kelurahan' :
-                   wilayah.length === 0 ? 'Memuat daftar kelurahan...' :
-                   `Pilih kelurahan (${areaGroups.reduce((n, [, items]) => n + items.length, 0)} cocok)...`}
-                </option>
-                {areaGroups.map(([group, items]) => (
-                  <optgroup key={group} label={group}>
-                    {items.map(w => <option key={w.kode} value={w.kode}>{w.kelurahan}</option>)}
-                  </optgroup>
-                ))}
-              </select>
+              <div className="area-picker">
+                <input
+                  className={`form-input ${fieldErrors.kelurahan ? 'input-error' : ''} ${selectedArea ? 'area-selected' : ''}`}
+                  type="text"
+                  role="combobox"
+                  aria-expanded={areaOpen && suggestions.length > 0}
+                  aria-controls="area-suggestions"
+                  autoComplete="off"
+                  value={areaSearch}
+                  onChange={e => onAreaInput(e.target.value)}
+                  onFocus={() => setAreaOpen(true)}
+                  onBlur={onAreaBlur}
+                  onKeyDown={onAreaKeyDown}
+                  placeholder={wilayahError ? 'Gagal memuat daftar kelurahan'
+                    : wilayah.length === 0 ? 'Memuat daftar kelurahan...'
+                    : 'Ketik nama kelurahan, mis. Pluit'}
+                  disabled={wilayah.length === 0}
+                />
+                {areaOpen && suggestions.length > 0 && (
+                  <ul className="area-suggestions" id="area-suggestions" role="listbox">
+                    {suggestions.slice(0, MAX_SUGGESTIONS).map(w => (
+                      <li key={w.kode} role="option" aria-selected={w.kode === kelurahan}>
+                        {/* onMouseDown supaya terpilih sebelum input kehilangan fokus */}
+                        <button type="button" className="area-option"
+                          onMouseDown={e => { e.preventDefault(); selectArea(w) }}>
+                          <span className="area-option-name">{w.kelurahan}</span>
+                          <span className="area-option-sub">Kec. {w.kecamatan}, {shortKota(w.kota)}</span>
+                        </button>
+                      </li>
+                    ))}
+                    {suggestions.length > MAX_SUGGESTIONS && (
+                      <li className="area-more">+{suggestions.length - MAX_SUGGESTIONS} lainnya — ketik lebih lengkap</li>
+                    )}
+                  </ul>
+                )}
+                {areaOpen && areaSearch.trim() && suggestions.length === 0 && wilayah.length > 0 && (
+                  <div className="area-suggestions area-empty">Tidak ada kelurahan "{areaSearch.trim()}" di DKI Jakarta.</div>
+                )}
+              </div>
+              {!selectedArea && areaSearch.trim() && !areaOpen && suggestions.length > 0 && (
+                <div className="gps-status idle">Pilih salah satu kelurahan dari daftar saran.</div>
+              )}
               {wilayahError && <div className="field-error-text">⚠️ Daftar kelurahan tidak bisa dimuat. Periksa koneksi lalu muat ulang halaman.</div>}
               {fieldErrors.kelurahan && <div className="field-error-text">⚠️ {fieldErrors.kelurahan}</div>}
             </div>
