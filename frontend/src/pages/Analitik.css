@@ -1,0 +1,54 @@
+.ana-wrap { min-height: 100vh; background: #f0f4f8; display: flex; flex-direction: column; }
+
+.ana-body { max-width: 900px; margin: 0 auto; padding: 20px 16px; width: 100%; display: flex; flex-direction: column; gap: 16px; }
+
+.ana-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.ana-card { background: #fff; border-radius: 10px; padding: 14px 16px; border: 1px solid #e2e8f0; }
+.ana-val { font-size: 26px; font-weight: 600; line-height: 1.1; }
+.ana-val.red { color: #A32D2D; }
+.ana-val.amber { color: #633806; }
+.ana-val.green { color: #27500A; }
+.ana-val.blue { color: #1F4E79; }
+.ana-lbl { font-size: 11px; color: #64748b; margin-top: 4px; }
+
+.chart-card { background: #fff; border-radius: 10px; padding: 16px; border: 1px solid #e2e8f0; }
+.chart-title { font-size: 13px; font-weight: 600; color: #1F4E79; margin-bottom: 14px; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.legend-row { display: flex; align-items: center; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+
+/* SKELETON LOADING */
+.chart-skeleton {
+  border-radius: 8px;
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* ERROR BANNER */
+.ana-error-banner {
+  background: #FAEEDA; color: #633806; border: 1px solid #F5C842; border-radius: 8px;
+  padding: 10px 14px; font-size: 12px; display: flex; align-items: center;
+  justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.btn-retry-inline { background: #633806; color: #fff; border: none; border-radius: 6px; padding: 5px 12px; font-size: 11px; cursor: pointer; font-family: inherit; flex-shrink: 0; }
+.btn-retry-inline:hover { background: #4a2a04; }
+
+/* RETRY STATUS */
+.retry-status-banner { background: #E6F1FB; color: #1F4E79; border: 1px solid #93C5E8; border-radius: 8px; padding: 8px 14px; font-size: 12px; margin-bottom: 10px; }
+
+/* EMPTY STATE */
+.ana-empty-state { text-align: center; padding: 32px 12px; color: #94a3b8; font-size: 12px; }
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 700px) {
+  .ana-summary { grid-template-columns: repeat(2, 1fr); }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 420px) {
+  .ana-summary { grid-template-columns: 1fr; }
+  .ana-val { font-size: 22px; }
+}

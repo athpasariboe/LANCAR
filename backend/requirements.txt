@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+tensorflow-cpu
+scikit-learn
+onnxruntime
+python-multipart
+pillow
+python-dotenv
+numpy

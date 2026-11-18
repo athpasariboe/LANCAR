@@ -1,0 +1,22 @@
+ # Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+uploads/
+detections.json
+
+# Node
+node_modules/
+dist/
+
+# Model (terlalu besar untuk GitHub)
+model/yolov8/*.pt
+
+# Dataset training mentah (foto sumber, bukan model) - tidak perlu ikut repo
+model/severity/raw_dataset/
+model/severity/raw_dataset.zip
+
+# Environment
+.env
+*.env
