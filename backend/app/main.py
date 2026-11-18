@@ -1,3 +1,12 @@
+import os
+import sys
+
+# Windows: saat output dialihkan (pipe/log file), Python memakai code page cp1252
+# dan crash ketika mencetak emoji di pesan startup. Paksa UTF-8.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api import routes_detection, routes_risk, routes_dashboard
