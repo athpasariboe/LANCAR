@@ -28,6 +28,7 @@ function isToday(timestamp) {
 export default function Laporan() {
   const [history, setHistory]       = useState([])
   const [riskData, setRiskData]     = useState([])
+  const [noDataCount, setNoDataCount] = useState(null)
   const [loading, setLoading]       = useState(true)
   const [loadError, setLoadError]   = useState(null)
   const [retryStatus, setRetryStatus] = useState(null)
@@ -51,6 +52,7 @@ export default function Laporan() {
       const todayOnly = (h.data.data || []).filter(item => isToday(item.timestamp))
       setHistory(todayOnly)
       setRiskData(r.data.data || [])
+      setNoDataCount((r.data.belum_ada_data || []).length)
     } catch (err) {
       setLoadError('Gagal memuat data laporan. Periksa koneksi internet kamu.')
     } finally {
@@ -178,26 +180,27 @@ export default function Laporan() {
 
             {/* RISK SCORE KELURAHAN */}
             <div className="lap-section">
-              <div className="lap-section-title">🗺️ Risk Score per Kelurahan (Real-time)</div>
+              <div className="lap-section-title">🗺️ Skor Risiko per Kelurahan (formula prioritas)</div>
               {riskData.length === 0 ? (
-                <div className="lap-empty">Data risk score belum tersedia.</div>
+                <div className="lap-empty">Belum ada data: belum ada laporan warga di kelurahan mana pun.</div>
               ) : (
                 <table className="lap-table">
                   <thead>
                     <tr>
                       <th>No</th>
                       <th>Kelurahan</th>
-                      <th>Risk Score</th>
+                      <th>Skor</th>
                       <th>Level Risiko</th>
+                      <th>Perhitungan</th>
                       <th>Rekomendasi</th>
                     </tr>
                   </thead>
                   <tbody>
                     {riskData.map((r, i) => (
-                      <tr key={i}>
+                      <tr key={r.kelurahan_kode}>
                         <td>{i + 1}</td>
-                        <td>{r.kelurahan}</td>
-                        <td><strong>{r.risk_score}/100</strong></td>
+                        <td>{r.kelurahan}<br /><small>Kec. {r.kecamatan}{r.flood_prone && ` · rawan ${r.flood_prone_categories.join('/')}`}</small></td>
+                        <td><strong>{Math.round(r.risk_score)}/100</strong></td>
                         <td>
                           <span className="risk-pill" style={{
                             background: RISK_LABELS[r.risk_level]?.bg,
@@ -206,6 +209,7 @@ export default function Laporan() {
                             {RISK_LABELS[r.risk_level]?.label}
                           </span>
                         </td>
+                        <td><small>{r.explanation}</small></td>
                         <td className="rec-cell">
                           {r.risk_level === 'critical' ? '🚨 Pengerahan segera' :
                            r.risk_level === 'high'     ? '🔴 Prioritas tinggi'  :
@@ -216,6 +220,9 @@ export default function Laporan() {
                     ))}
                   </tbody>
                 </table>
+              )}
+              {noDataCount !== null && (
+                <div className="lap-empty">{noDataCount} kelurahan lain: belum ada data (belum ada laporan warga, tidak diberi skor).</div>
               )}
             </div>
 

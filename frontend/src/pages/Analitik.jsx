@@ -56,6 +56,7 @@ function ChartSkeleton({ height = 220 }) {
 
 export default function Analitik() {
   const [riskData, setRiskData]     = useState([])
+  const [noDataCount, setNoDataCount] = useState(null)
   const [history, setHistory]       = useState([])
   const [stats, setStats]           = useState(null)
   const [loading, setLoading]       = useState(true)
@@ -74,7 +75,9 @@ export default function Analitik() {
       fetchWithRetry(`${API}/api/detection/stats`, { onRetry }),
     ])
       .then(([risk, hist, st]) => {
-        setRiskData(risk.data.data || [])
+        // Hanya kelurahan yang punya laporan; sisanya "belum ada data" (tanpa skor).
+        setRiskData((risk.data.data || []).slice(0, 10))
+        setNoDataCount((risk.data.belum_ada_data || []).length)
         setHistory(hist.data.data || [])
         setStats(st.data)
       })
@@ -131,7 +134,7 @@ export default function Analitik() {
           </div>
           <div className="ana-card">
             <div className="ana-val amber">{loading ? '-' : avgRisk}</div>
-            <div className="ana-lbl">Rata-rata Risk Score</div>
+            <div className="ana-lbl">Rata-rata Skor (kelurahan berlaporan)</div>
           </div>
           <div className="ana-card">
             <div className="ana-val green">{loading ? '-' : totalHandled}</div>
@@ -205,12 +208,12 @@ export default function Analitik() {
         </div>
 
         <div className="chart-card">
-          <div className="chart-title">🗺️ Risk Score per Kelurahan (Real-time LSTM)</div>
+          <div className="chart-title">🗺️ Skor Risiko per Kelurahan (10 tertinggi, formula prioritas)</div>
 
           {loading && <ChartSkeleton />}
 
           {!loading && !fetchError && riskData.length === 0 && (
-            <div className="ana-empty-state">Belum ada data risk score tersedia saat ini.</div>
+            <div className="ana-empty-state">Belum ada data: belum ada laporan warga di kelurahan mana pun.</div>
           )}
 
           {!loading && !fetchError && riskData.length > 0 && (
@@ -236,6 +239,11 @@ export default function Analitik() {
                 ))}
               </div>
             </>
+          )}
+          {!loading && !fetchError && noDataCount !== null && (
+            <div className="ana-empty-state" style={{ padding: '8px 0 0' }}>
+              {noDataCount} kelurahan lain: belum ada data (belum ada laporan warga, tidak diberi skor).
+            </div>
           )}
         </div>
 

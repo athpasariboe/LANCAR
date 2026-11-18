@@ -12,7 +12,10 @@ presentation).
 | API | FastAPI (Python 3.12) | `backend/` |
 | Login & roles (`warga`, `dlh_operator`, `dlh_manager`) | Supabase Auth + `profiles` table | Supabase project |
 | Image AI | Two ONNX classifiers: severity (`clear / partial / blocked / severely_blocked`), waste (`organic / plastic / debris`) | `model/severity`, `model/waste` |
-| Flood risk (original) | LSTM trained on synthetic data (being replaced, see "Status") | `model/lstm` |
+| Priority & risk score | Fixed, explainable formula (no AI, no randomness) | `backend/app/services/priority.py` |
+
+**Design rule:** the AI only describes the photo (severity class, waste type).
+Priority and risk scores come from a fixed formula that anyone can recompute by hand.
 
 ## Prerequisites (Windows)
 
@@ -104,6 +107,42 @@ region codes, **Kepmendagri No 300.2.2-2138 Tahun 2025**, as published in
   backend rejects unknown codes and takes the kelurahan and kecamatan names from
   the list, so names are always spelled the official way.
 
+### Priority and risk score (fixed formula)
+
+```
+Case priority  = severity weight × confirmation factor × flood-prone factor
+  severity weight     (from the AI) clear 0 · partial 1 · blocked 2 · severely blocked 3
+  confirmation factor 1 + log2(number of reports of the same case)   (1 until duplicate merging exists)
+  flood-prone factor  1.5 if the kelurahan is in data/wilayah/rawan_banjir.json, else 1.0
+
+Kelurahan score = min(100, 10 × sum of priorities of cases not yet handled)
+  low < 25 · moderate 25–49 · high 50–74 · critical ≥ 75
+  no reports at all -> "belum ada data" (no number is invented)
+```
+
+Examples: one "blocked" report in Tebet Barat = 20 (low); one "severely blocked"
+in Pluit (flood-prone) = 10 × 3 × 1.5 = 45 (moderate); plus a "blocked" in Pluit =
+10 × (4.5 + 3) = 75 (critical). Every score in the API and on the dashboard comes
+with its calculation, e.g. `10 × (3×1×1.5 + 2×1×1.5) = 75`. Each report's own label
+is its severity class translated directly (clear → low … severely blocked → critical).
+
+**Flood-prone list** ([`data/wilayah/rawan_banjir.json`](data/wilayah/rawan_banjir.json),
+34 kelurahan, each with official code, category and source):
+
+- 25 *rawan banjir* kelurahan mapped by BPBD DKI Jakarta on the basis of Pergub DKI
+  No 13/2021 (flood contingency plan), as reported by Detik (8 Nov 2023, BPBD Pusdatin)
+  and Kompas (27 Oct 2022, Head of BPBD). Reason given: repeated flooding, close to
+  the Ciliwung and Pesanggrahan rivers.
+- 10 *rawan rob* (tidal flood) kelurahan named repeatedly in BPBD early warnings
+  (Dec 2025, Nov 2026). Pluit is in both lists. "Muara Angke" in the warnings is an
+  area inside Kel. Pluit, not a kelurahan; Kepulauan Seribu is only told to "stay
+  alert" without named kelurahan, so it is not included.
+
+The backend refuses to start if a code in this file is not in the official
+kelurahan list. The LSTM of the original version (trained on a formula with
+synthetic data, needed TensorFlow) and its random fallback values were removed;
+the backend now starts in about 1 s instead of about 10 s.
+
 The original version had 10 hard-coded names. "Mampang" and "Tebet" are not
 kelurahan (the official ones are Mampang Prapatan, Tebet Barat and Tebet Timur),
 and six others are shared with a kecamatan name. Codes avoid that ambiguity.
@@ -135,7 +174,8 @@ interactive API docs at http://127.0.0.1:8000/docs.
 
 The ONNX models are loaded from `model/` at startup; the console prints
 `Severity classifier (ONNX) loaded` and `Waste classifier (ONNX) loaded`.
-If they are missing the API falls back to random "simulation" results.
+There are no random fallbacks: without the severity model, uploads are refused
+with an error; without the waste model, the waste type is left empty.
 
 ## 3. Frontend (React + Vite)
 
@@ -191,9 +231,8 @@ The original code is in the first git commit; see the commit history for each fi
 Done: settings in `.env` (fix 8); reports in the Supabase database (fix 2); login
 and role checked by the backend, no e-mails stored or shown (fix 1); photo
 metadata removed, photo GPS used only as a fallback location (fix 3); official
-list of all 267 kelurahan for reports (fix 6; the dashboard's risk table still
-shows the old 10 areas until fixes 4/5 replace the LSTM).
+list of all 267 kelurahan (fix 6); fixed priority formula instead of random values
+and the LSTM, "belum ada data" for kelurahan without reports, no invented numbers on
+the dashboard (fixes 4 and 5).
 
-Still to fix: random
-values in risk scores (4), LSTM on synthetic data (5), any image accepted as a
-drain (7), empty placeholder files (9).
+Still to fix: any image accepted as a drain (7), empty placeholder files (9).

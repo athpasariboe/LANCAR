@@ -62,6 +62,9 @@
 .queue-table th { text-align: left; padding: 8px 10px; background: #f8fafc; color: #64748b; font-weight: 500; border-bottom: 1px solid #e2e8f0; }
 .queue-table td { padding: 10px; border-bottom: 1px solid #f1f5f9; }
 .priority-badge { font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+.formula-box { background: #F5F8FB; border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 12px; font-size: 12px; color: #1a202c; display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; line-height: 1.5; }
+.formula-sub { font-size: 11px; color: #64748b; }
+.formula-cell { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; color: #334155; }
 .status-badge { font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 500; }
 .status-assigned { background: #E6F1FB; color: #1F4E79; }
 .status-in_progress { background: #FAEEDA; color: #633806; }

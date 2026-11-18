@@ -1,7 +1,7 @@
 import numpy as np
 import os
-import random
 import json
+from typing import Optional
 
 # path model
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
@@ -23,11 +23,11 @@ try:
         MODEL_AVAILABLE = True
         print(f"✅ Waste classifier (ONNX) loaded: {WASTE_MODEL_PATH}")
     else:
-        print(f"⚠️  Waste classifier belum ada di {WASTE_MODEL_PATH} — pakai mode simulasi")
+        print(f"⚠️  Waste classifier belum ada di {WASTE_MODEL_PATH} — jenis sampah dikosongkan")
 except ImportError:
-    print("⚠️  onnxruntime belum terinstall — waste_type pakai mode simulasi")
+    print("⚠️  onnxruntime belum terinstall — jenis sampah dikosongkan")
 except Exception as e:
-    print(f"⚠️  Waste classifier load error: {e} — pakai mode simulasi")
+    print(f"⚠️  Waste classifier load error: {e} — jenis sampah dikosongkan")
 
 WASTE_TYPES = ["organic", "plastic", "debris"]
 
@@ -35,17 +35,19 @@ WASTE_TYPES = ["organic", "plastic", "debris"]
 MIXED_CONFIDENCE_THRESHOLD = 0.5
 
 
-def predict_waste_type(image: np.ndarray) -> str:
+def predict_waste_type(image: np.ndarray) -> Optional[str]:
     """
-    Klasifikasi jenis sampah dominan dari gambar (atau crop area sumbatan).
-
-    Kalau model sudah ada -> pakai YOLOv8-cls (ONNX) yang sudah di-fine-tune.
-    Kalau belum -> pakai simulasi acak untuk development/testing.
+    Klasifikasi jenis sampah dominan dari gambar (organic / plastic / debris / mixed).
+    Tidak ada hasil acak: kalau model tidak tersedia atau gagal, hasilnya None
+    (jenis sampah tidak diketahui).
     """
-    if MODEL_AVAILABLE:
+    if not MODEL_AVAILABLE:
+        return None
+    try:
         return _predict_with_model(image)
-    else:
-        return random.choice(WASTE_TYPES + ["mixed"])
+    except Exception as e:
+        print(f"Waste classification error: {e}")
+        return None
 
 
 def _preprocess(image: np.ndarray) -> np.ndarray:
@@ -62,20 +64,16 @@ def _preprocess(image: np.ndarray) -> np.ndarray:
 
 
 def _predict_with_model(image: np.ndarray) -> str:
-    try:
-        input_tensor = _preprocess(image)
-        input_name = session.get_inputs()[0].name
-        outputs = session.run(None, {input_name: input_tensor})
-        probs = outputs[0][0]
+    input_tensor = _preprocess(image)
+    input_name = session.get_inputs()[0].name
+    outputs = session.run(None, {input_name: input_tensor})
+    probs = outputs[0][0]
 
-        top_idx = int(np.argmax(probs))
-        confidence = float(probs[top_idx])
+    top_idx = int(np.argmax(probs))
+    confidence = float(probs[top_idx])
 
-        if confidence < MIXED_CONFIDENCE_THRESHOLD:
-            return "mixed"
+    if confidence < MIXED_CONFIDENCE_THRESHOLD:
+        return "mixed"
 
-        class_name = class_names.get(top_idx, "mixed")
-        return class_name if class_name in WASTE_TYPES else "mixed"
-    except Exception as e:
-        print(f"Waste classification error: {e}")
-        return random.choice(WASTE_TYPES + ["mixed"])
+    class_name = class_names.get(top_idx, "mixed")
+    return class_name if class_name in WASTE_TYPES else "mixed"

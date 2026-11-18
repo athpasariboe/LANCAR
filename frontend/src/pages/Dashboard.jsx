@@ -24,17 +24,17 @@ const priorityStyle = (p) => ({
   P3: { background: '#EAF3DE', color: '#27500A' },
 }[p] || {})
 
-function citywideScore(riskScores) {
-  if (!riskScores || riskScores.length === 0) return 0
-  const avg = riskScores.reduce((s, d) => s + d.risk_score, 0) / riskScores.length
-  return Math.round(avg)
-}
+const LEVEL_LABEL = { critical: 'Kritis', high: 'Tinggi', moderate: 'Sedang', low: 'Rendah', no_data: 'Belum ada data' }
+
+// Nama kecamatan di GeoJSON ditulis kapital tanpa standar spasi ("PALMERAH"),
+// nama resmi Kepmendagri bisa "Pal Merah" / "Kramatjati" -> bandingkan huruf saja.
+const normName = (s) => (s || '').toUpperCase().replace(/[^A-Z]/g, '')
 
 // ambil skor risiko tertinggi per kecamatan (satu kecamatan bisa punya beberapa kelurahan)
 function aggregateByKecamatan(riskScores) {
   const byKecamatan = {}
   for (const r of riskScores || []) {
-    const key = (r.kecamatan || '').toUpperCase()
+    const key = normName(r.kecamatan)
     if (!key) continue
     if (!byKecamatan[key] || r.risk_score > byKecamatan[key].risk_score) {
       byKecamatan[key] = r
@@ -43,12 +43,7 @@ function aggregateByKecamatan(riskScores) {
   return byKecamatan
 }
 
-function scoreLevel(score) {
-  if (score >= 70) return { label: 'Kritis',  color: '#A32D2D' }
-  if (score >= 50) return { label: 'Tinggi',  color: '#633806' }
-  if (score >= 30) return { label: 'Sedang',  color: '#713F12' }
-  return { label: 'Aman', color: '#27500A' }
-}
+const fmtScore = (s) => (s === null || s === undefined ? '–' : Math.round(s))
 
 function SkeletonCard() {
   return <div className="metric-card skeleton-card"><div className="skel-line w60"></div><div className="skel-line w80"></div></div>
@@ -91,11 +86,10 @@ export default function Dashboard() {
   }, [])
 
   const kecamatanRisk = aggregateByKecamatan(summary?.risk_scores)
-  const cityScore = citywideScore(summary?.risk_scores)
-  const cityLevel = scoreLevel(cityScore)
+  const highAreas = summary?.total_high_risk_areas
 
   const geojsonStyle = (feature) => {
-    const r = kecamatanRisk[feature.properties.name]
+    const r = kecamatanRisk[normName(feature.properties.name)]
     return {
       fillColor: r ? riskColor(r.risk_level) : '#d1d5db',
       fillOpacity: r ? 0.65 : 0.2,
@@ -106,10 +100,10 @@ export default function Dashboard() {
 
   const onEachKecamatan = (feature, layer) => {
     const name = feature.properties.name
-    const r = kecamatanRisk[name]
+    const r = kecamatanRisk[normName(name)]
     layer.bindPopup(
       r
-        ? `<strong>${name}</strong><br/>Skor risiko: ${r.risk_score}/100<br/>Level: ${r.risk_level}`
+        ? `<strong>Kec. ${r.kecamatan}</strong><br/>Skor tertinggi: ${fmtScore(r.risk_score)}/100 (${LEVEL_LABEL[r.risk_level]})<br/>Kel. ${r.kelurahan}: ${r.explanation}`
         : `<strong>${name}</strong><br/>Belum ada data`
     )
   }
@@ -138,8 +132,11 @@ export default function Dashboard() {
             </div>
 
             <div className="sf-city-score">
-              <div className="sf-city-score-val" style={{ color: cityLevel.color }}>{cityScore}</div>
-              <div className="sf-city-score-lbl" style={{ color: cityLevel.color }}>Risiko Kota — {cityLevel.label}</div>
+              <div className="sf-city-score-val" style={{ color: highAreas ? '#A32D2D' : '#27500A' }}>{highAreas ?? '–'}</div>
+              <div className="sf-city-score-lbl" style={{ color: highAreas ? '#A32D2D' : '#27500A' }}>
+                Kelurahan risiko tinggi/kritis
+                {summary && <><br />{summary.risk_scores.length} dari {summary.total_kelurahan} punya laporan</>}
+              </div>
             </div>
 
             <div className="sf-version">DRAIN-EYE v1.0 · DLH DKI Jakarta</div>
@@ -156,7 +153,7 @@ export default function Dashboard() {
           {/* CONNECTION ERROR BANNER */}
           {fetchError && (
             <div className="conn-error-banner">
-              <span>⚠️ Tidak bisa terhubung ke server. Menampilkan data cache terakhir.</span>
+              <span>⚠️ Tidak bisa terhubung ke server. Data di bawah mungkin kosong atau belum terbaru.</span>
               <button onClick={fetchData} className="btn-retry-inline">🔄 Coba Lagi</button>
             </div>
           )}
@@ -170,22 +167,22 @@ export default function Dashboard() {
             ) : (
               <>
                 <div className="metric-card">
-                  <div className="metric-val red">{summary?.total_active_blockages ?? 87}</div>
-                  <div className="metric-lbl">Titik tersumbat aktif</div>
-                  <div className="metric-tag red-tag">+12 hari ini</div>
+                  <div className="metric-val red">{summary?.total_active_blockages ?? '–'}</div>
+                  <div className="metric-lbl">Laporan belum ditangani</div>
+                  <div className="metric-tag red-tag">Aktif</div>
                 </div>
                 <div className="metric-card">
-                  <div className="metric-val amber">{summary?.total_high_risk_areas ?? 23}</div>
-                  <div className="metric-lbl">Risiko tinggi</div>
-                  <div className="metric-tag amber-tag">Perlu segera</div>
+                  <div className="metric-val amber">{summary?.total_high_risk_areas ?? '–'}</div>
+                  <div className="metric-lbl">Kelurahan risiko tinggi/kritis</div>
+                  <div className="metric-tag amber-tag">Skor ≥ 50</div>
                 </div>
                 <div className="metric-card">
-                  <div className="metric-val green">{summary?.total_completed_today ?? 41}</div>
+                  <div className="metric-val green">{summary?.total_completed_today ?? '–'}</div>
                   <div className="metric-lbl">Selesai ditangani</div>
-                  <div className="metric-tag green-tag">Minggu ini</div>
+                  <div className="metric-tag green-tag">Hari ini</div>
                 </div>
                 <div className="metric-card">
-                  <div className="metric-val">{summary?.total_citizen_reports ?? 1200}</div>
+                  <div className="metric-val">{summary?.total_citizen_reports ?? '–'}</div>
                   <div className="metric-lbl">Laporan warga</div>
                   <div className="metric-tag gray-tag">Total</div>
                 </div>
@@ -249,7 +246,7 @@ export default function Dashboard() {
                 ))
               )}
 
-              <div className="card-title" style={{ marginTop: 20 }}>📷 Deteksi Hari Ini</div>
+              <div className="card-title" style={{ marginTop: 20 }}>📷 Klasifikasi AI (semua laporan)</div>
               {loadingStats ? (
                 <div className="stats-grid">
                   <div className="stat-item skeleton-stat"></div>
@@ -260,19 +257,19 @@ export default function Dashboard() {
               ) : (
                 <div className="stats-grid">
                   <div className="stat-item red-bg">
-                    <div className="stat-val">{stats?.severely_blocked ?? 12}</div>
+                    <div className="stat-val">{stats?.severely_blocked ?? '–'}</div>
                     <div className="stat-lbl">Sangat Tersumbat</div>
                   </div>
                   <div className="stat-item amber-bg">
-                    <div className="stat-val">{stats?.blocked ?? 23}</div>
+                    <div className="stat-val">{stats?.blocked ?? '–'}</div>
                     <div className="stat-lbl">Tersumbat</div>
                   </div>
                   <div className="stat-item yellow-bg">
-                    <div className="stat-val">{stats?.partial ?? 31}</div>
+                    <div className="stat-val">{stats?.partial ?? '–'}</div>
                     <div className="stat-lbl">Sebagian</div>
                   </div>
                   <div className="stat-item green-bg">
-                    <div className="stat-val">{stats?.clear ?? 21}</div>
+                    <div className="stat-val">{stats?.clear ?? '–'}</div>
                     <div className="stat-lbl">Bersih</div>
                   </div>
                 </div>
@@ -281,7 +278,48 @@ export default function Dashboard() {
           </div>
 
           <div className="card">
-            <div className="card-title">🔧 Antrian Maintenance Hari Ini</div>
+            <div className="card-title">📐 Skor Risiko per Kelurahan</div>
+            <div className="formula-box">
+              <div><strong>Prioritas kasus</strong> = bobot keparahan × faktor konfirmasi × faktor rawan banjir</div>
+              <div className="formula-sub">
+                Bobot keparahan (dari AI): bersih 0 · sebagian 1 · tersumbat 2 · sangat tersumbat 3 ·
+                Faktor konfirmasi: 1 + log₂(jumlah laporan kasus yang sama) ·
+                Faktor rawan banjir: ×1.5 untuk {summary?.formula?.jumlah_kelurahan_rawan ?? '–'} kelurahan rawan banjir/rob (data BPBD DKI)
+              </div>
+              <div><strong>Skor kelurahan</strong> = min(100, 10 × jumlah prioritas kasus yang belum ditangani) · Rendah &lt; 25 · Sedang 25–49 · Tinggi 50–74 · Kritis ≥ 75</div>
+            </div>
+            {!summary?.risk_scores?.length ? (
+              <div className="empty-state-sm">Belum ada data: belum ada laporan warga di kelurahan mana pun.</div>
+            ) : (
+              <div className="table-scroll">
+                <table className="queue-table">
+                  <thead>
+                    <tr><th>Kelurahan</th><th>Laporan aktif</th><th>Skor</th><th>Perhitungan</th></tr>
+                  </thead>
+                  <tbody>
+                    {summary.risk_scores.slice(0, 10).map(a => (
+                      <tr key={a.kelurahan_kode}>
+                        <td>
+                          {a.kelurahan}<div className="formula-sub">Kec. {a.kecamatan}{a.flood_prone && ` · rawan ${a.flood_prone_categories.join('/')}`}</div>
+                        </td>
+                        <td>{a.open_reports} / {a.total_reports}</td>
+                        <td><span className="priority-badge" style={{ background: riskColor(a.risk_level), color: '#fff' }}>{fmtScore(a.risk_score)} · {LEVEL_LABEL[a.risk_level]}</span></td>
+                        <td className="formula-cell">{a.explanation}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {summary && (
+              <div className="formula-sub" style={{ marginTop: 8 }}>
+                {summary.no_data_count} dari {summary.total_kelurahan} kelurahan: <strong>belum ada data</strong> (belum ada laporan warga, tidak diberi skor).
+              </div>
+            )}
+          </div>
+
+          <div className="card">
+            <div className="card-title">🔧 Antrian Maintenance (urut prioritas formula)</div>
             {!summary?.maintenance_queue?.length ? (
               <div className="empty-state-sm">✅ Tidak ada antrian maintenance saat ini</div>
             ) : (
@@ -291,6 +329,7 @@ export default function Dashboard() {
                     <tr>
                       <th>Prioritas</th>
                       <th>Lokasi</th>
+                      <th>Perhitungan</th>
                       <th>Tim</th>
                       <th>Status</th>
                     </tr>
@@ -299,7 +338,8 @@ export default function Dashboard() {
                     {summary.maintenance_queue.map(q => (
                       <tr key={q.task_id}>
                         <td><span className="priority-badge" style={priorityStyle(priorityLabel(q.priority))}>{priorityLabel(q.priority)}</span></td>
-                        <td>{q.location_detail}</td>
+                        <td>{q.location_detail}<div className="formula-sub">Kel. {q.kelurahan}</div></td>
+                        <td className="formula-cell">{q.priority_explanation}</td>
                         <td>{q.assigned_team || 'Belum ditugaskan'}</td>
                         <td>
                           <span className={`status-badge status-${q.status}`}>

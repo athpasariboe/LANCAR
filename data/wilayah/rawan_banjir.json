@@ -1,0 +1,56 @@
+{
+ "keterangan": "Kelurahan rawan banjir dan rawan rob di DKI Jakarta. Dipakai sebagai faktor 'wilayah rawan banjir' (x1.5) di formula prioritas (backend/app/services/priority.py). Kode = Kepmendagri No 300.2.2-2138 Tahun 2025 (lihat dki_kelurahan.json).",
+ "sumber": {
+  "banjir": {
+   "uraian": "25 kelurahan rawan banjir yang dipetakan BPBD DKI Jakarta berdasarkan Pergub DKI Jakarta No 13 Tahun 2021 tentang Rencana Kontinjensi Penanggulangan Bencana Banjir. Alasan BPBD: banjir berulang dalam beberapa tahun terakhir dan dekat aliran kali (Ciliwung, Pesanggrahan).",
+   "rujukan": [
+    "https://news.detik.com/berita/d-7026115/awal-musim-hujan-ini-daftar-25-kelurahan-rawan-banjir-di-jakarta (8 Nov 2023, Kasatpel Pusdatin BPBD DKI)",
+    "https://megapolitan.kompas.com/read/2022/10/27/20293511/bpbd-dki-ungkap-daftar-25-kelurahan-rawan-banjir-di-jakarta (27 Okt 2022, Kepala BPBD DKI)",
+    "https://jdih.jakarta.go.id/link/download-fulltext/5833 (lampiran Pergub 13/2021)"
+   ]
+  },
+  "rob": {
+   "uraian": "Kelurahan pesisir yang berulang kali disebut dalam peringatan dini banjir rob BPBD DKI Jakarta (1-10 Des 2025; 8-15 Nov 2026). 'Muara Angke' di peringatan bukan kelurahan (wilayah di Kel. Pluit) sehingga tidak dicatat terpisah; Kepulauan Seribu hanya disebut 'waspada' tanpa nama kelurahan sehingga tidak dimasukkan.",
+   "rujukan": [
+    "https://www.antaranews.com/berita/5845987/dki-ingatkan-potensi-banjir-rob-di-sebelas-kelurahan-di-jakut (11 Nov 2026)",
+    "https://news.okezone.com/read/2025/12/01/338/3187147/bpbd-dki-11-kelurahan-jakarta-utara-terancam-banjir-rob-pekan-ini (1 Des 2025)"
+   ]
+  }
+ },
+ "kelurahan": [
+  {"kode": "31.73.01.1003", "kelurahan": "Rawa Buaya",       "kategori": ["banjir"]},
+  {"kode": "31.73.06.1003", "kelurahan": "Tegal Alur",       "kategori": ["banjir"]},
+  {"kode": "31.73.05.1007", "kelurahan": "Kedoya Selatan",   "kategori": ["banjir"]},
+  {"kode": "31.73.05.1006", "kelurahan": "Kedoya Utara",     "kategori": ["banjir"]},
+  {"kode": "31.73.08.1001", "kelurahan": "Kembangan Utara",  "kategori": ["banjir"]},
+  {"kode": "31.74.07.1010", "kelurahan": "Cipete Utara",     "kategori": ["banjir"]},
+  {"kode": "31.74.07.1008", "kelurahan": "Petogogan",        "kategori": ["banjir"]},
+  {"kode": "31.74.05.1003", "kelurahan": "Cipulir",          "kategori": ["banjir"]},
+  {"kode": "31.74.05.1002", "kelurahan": "Pondok Pinang",    "kategori": ["banjir"]},
+  {"kode": "31.74.10.1005", "kelurahan": "Ulujami",          "kategori": ["banjir"]},
+  {"kode": "31.74.06.1003", "kelurahan": "Pondok Labu",      "kategori": ["banjir"]},
+  {"kode": "31.74.03.1002", "kelurahan": "Bangka",           "kategori": ["banjir"]},
+  {"kode": "31.74.04.1005", "kelurahan": "Pejaten Timur",    "kategori": ["banjir"]},
+  {"kode": "31.74.04.1002", "kelurahan": "Jati Padang",      "kategori": ["banjir"]},
+  {"kode": "31.75.03.1002", "kelurahan": "Bidara Cina",      "kategori": ["banjir"]},
+  {"kode": "31.75.03.1001", "kelurahan": "Kampung Melayu",   "kategori": ["banjir"]},
+  {"kode": "31.75.04.1007", "kelurahan": "Cawang",           "kategori": ["banjir"]},
+  {"kode": "31.75.04.1006", "kelurahan": "Cililitan",        "kategori": ["banjir"]},
+  {"kode": "31.75.08.1005", "kelurahan": "Cipinang Melayu",  "kategori": ["banjir"]},
+  {"kode": "31.75.08.1003", "kelurahan": "Kebon Pala",       "kategori": ["banjir"]},
+  {"kode": "31.75.08.1001", "kelurahan": "Makasar",          "kategori": ["banjir"]},
+  {"kode": "31.75.09.1005", "kelurahan": "Rambutan",         "kategori": ["banjir"]},
+  {"kode": "31.72.05.1002", "kelurahan": "Pademangan Barat", "kategori": ["banjir"]},
+  {"kode": "31.72.01.1005", "kelurahan": "Pluit",            "kategori": ["banjir", "rob"]},
+  {"kode": "31.72.04.1006", "kelurahan": "Rorotan",          "kategori": ["banjir"]},
+  {"kode": "31.72.01.1002", "kelurahan": "Kamal Muara",      "kategori": ["rob"]},
+  {"kode": "31.72.01.1003", "kelurahan": "Kapuk Muara",      "kategori": ["rob"]},
+  {"kode": "31.72.01.1001", "kelurahan": "Penjaringan",      "kategori": ["rob"]},
+  {"kode": "31.72.05.1003", "kelurahan": "Ancol",            "kategori": ["rob"]},
+  {"kode": "31.73.06.1004", "kelurahan": "Kamal",            "kategori": ["rob"]},
+  {"kode": "31.72.04.1003", "kelurahan": "Marunda",          "kategori": ["rob"]},
+  {"kode": "31.72.04.1001", "kelurahan": "Cilincing",        "kategori": ["rob"]},
+  {"kode": "31.72.04.1004", "kelurahan": "Kalibaru",         "kategori": ["rob"]},
+  {"kode": "31.72.02.1001", "kelurahan": "Tanjung Priok",    "kategori": ["rob"]}
+ ]
+}

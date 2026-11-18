@@ -27,6 +27,7 @@ const FILTERS = ['all', 'critical', 'high', 'moderate', 'low']
 export default function Peta() {
   const [detections, setDetections]   = useState([])
   const [risk, setRisk]               = useState([])
+  const [noDataCount, setNoDataCount] = useState(null)
   const [loading, setLoading]         = useState(true)
   const [error, setError]             = useState(false)
   const [retryStatus, setRetryStatus] = useState(null)
@@ -45,6 +46,7 @@ export default function Peta() {
       .then(([h, r]) => {
         setDetections(h.data.data || [])
         setRisk(r.data.data || [])
+        setNoDataCount((r.data.belum_ada_data || []).length)
       })
       .catch(() => setError(true))
       .finally(() => { setLoading(false); setRetryStatus(null) })
@@ -131,6 +133,9 @@ export default function Peta() {
                       Sumbatan: {d.blockage_percentage}%<br />
                       Level risiko: {d.risk_level}<br />
                       Status: {d.status === 'handled' ? 'Ditangani' : 'Pending'}<br />
+                      Lokasi: {d.location_source === 'gps' ? 'GPS perangkat'
+                        : d.location_source === 'photo' ? 'GPS dari foto'
+                        : d.location_source === 'default' ? 'perkiraan (tanpa GPS)' : '-'}<br />
                       {d.timestamp && new Date(d.timestamp).toLocaleString('id-ID')}
                     </Popup>
                   </CircleMarker>
@@ -145,24 +150,28 @@ export default function Peta() {
         )}
 
         <div className="risk-summary-card">
-          <div className="section-title">📊 Risk Score per Kelurahan</div>
+          <div className="section-title">📊 Skor Risiko per Kelurahan (formula prioritas)</div>
           {risk.length === 0 ? (
-            <div className="empty-state-sm">Data risk score belum tersedia.</div>
+            <div className="empty-state-sm">Belum ada data: belum ada laporan warga di kelurahan mana pun.</div>
           ) : (
             <div className="risk-chip-grid">
-              {risk.map((r, i) => (
+              {risk.map((r) => (
                 <div
-                  key={i}
+                  key={r.kelurahan_kode}
                   className="risk-chip"
+                  title={r.explanation}
                   style={{ borderLeft: `4px solid ${LEVEL_COLOR[r.risk_level] || '#64748b'}` }}
                 >
                   <div className="risk-chip-name">{r.kelurahan}</div>
                   <div className="risk-chip-score" style={{ color: LEVEL_COLOR[r.risk_level] || '#64748b' }}>
-                    {r.risk_score}
+                    {Math.round(r.risk_score)}
                   </div>
                 </div>
               ))}
             </div>
+          )}
+          {noDataCount !== null && (
+            <div className="empty-state-sm">{noDataCount} kelurahan lain: belum ada data (tidak diberi skor).</div>
           )}
         </div>
 

@@ -33,6 +33,7 @@ function SkeletonAlert() {
 
 export default function Alert() {
   const [risk, setRisk]                 = useState([])
+  const [noDataCount, setNoDataCount]   = useState(null)
   const [alerts, setAlerts]             = useState([])
   const [loadingRisk, setLoadingRisk]   = useState(true)
   const [loadingAlerts, setLoadingAlerts] = useState(true)
@@ -50,7 +51,11 @@ export default function Alert() {
     fetchWithRetry(`${API}/api/risk/all`, {
       onRetry: (a, m) => setRiskRetryStatus(`Menghubungkan ke server... (percobaan ${a}/${m})`)
     })
-      .then(r => setRisk((r.data.data || []).slice(0, 6)))
+      .then(r => {
+        // data = kelurahan yang punya laporan (urut skor); sisanya "belum ada data"
+        setRisk((r.data.data || []).slice(0, 6))
+        setNoDataCount((r.data.belum_ada_data || []).length)
+      })
       .catch(() => setRiskError(true))
       .finally(() => { setLoadingRisk(false); setRiskRetryStatus(null) })
   }
@@ -143,17 +148,17 @@ export default function Alert() {
           )}
 
           {!loadingRisk && !riskError && risk.length === 0 && (
-            <div className="empty-state-sm">Belum ada data risk score.</div>
+            <div className="empty-state-sm">Belum ada data: belum ada laporan warga di kelurahan mana pun.</div>
           )}
 
           {!loadingRisk && !riskError && risk.length > 0 && (
             <div className="risk-grid">
-              {risk.map((r, i) => {
+              {risk.map((r) => {
                 const lv = levelStyle(r.risk_level)
                 return (
-                  <div key={i} className="risk-card">
+                  <div key={r.kelurahan_kode} className="risk-card" title={r.explanation}>
                     <div className="risk-name">{r.kelurahan}</div>
-                    <div className="risk-score" style={{ color: lv.text }}>{r.risk_score}</div>
+                    <div className="risk-score" style={{ color: lv.text }}>{Math.round(r.risk_score)}</div>
                     <span className="risk-badge" style={{ background: lv.bg, color: lv.text }}>
                       {r.risk_level}
                     </span>
@@ -161,6 +166,9 @@ export default function Alert() {
                 )
               })}
             </div>
+          )}
+          {!loadingRisk && !riskError && noDataCount !== null && (
+            <div className="empty-state-sm">{noDataCount} kelurahan lain: belum ada data (tidak diberi skor).</div>
           )}
         </div>
 

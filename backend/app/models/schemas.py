@@ -32,15 +32,19 @@ class BlockageResult(BaseModel):
 
 
 class FloodRiskScore(BaseModel):
-    """Skor risiko banjir per kelurahan"""
+    """Skor risiko per kelurahan dari formula tetap (app/services/priority.py)"""
+    kelurahan_kode: str
     kelurahan: str
     kecamatan: str
-    risk_score: float                 # 0.0 - 100.0
-    risk_level: str                   # low / moderate / high / critical
-    total_blockage_points: int        # jumlah titik tersumbat
-    avg_blockage_percentage: float    # rata-rata % sumbatan
-    rainfall_forecast_mm: float       # prakiraan hujan 48 jam (BMKG)
-    last_updated: datetime
+    kota: str
+    risk_score: Optional[float]       # 0.0 - 100.0; None = belum ada data
+    risk_level: str                   # low / moderate / high / critical / no_data
+    flood_prone: bool                 # ada di daftar rawan banjir/rob
+    flood_prone_categories: List[str] # ['banjir'], ['rob'], keduanya, atau []
+    total_reports: int
+    open_reports: int                 # belum ditangani
+    priority_points: Optional[float]  # jumlah prioritas kasus terbuka
+    explanation: str                  # rincian perhitungan, mis. "10 × (3×1×1.5) = 45"
 
 
 class AlertNotification(BaseModel):
@@ -57,11 +61,14 @@ class AlertNotification(BaseModel):
 class MaintenanceTask(BaseModel):
     """Tugas maintenance untuk antrian petugas lapangan"""
     task_id: str
-    priority: int                     # 1 = tertinggi
+    priority: int                     # 1 = tertinggi (P1/P2 untuk tampilan)
+    priority_score: float             # prioritas kasus dari formula
+    priority_explanation: str         # mis. "3 × 1 × 1.5 = 4.5"
     kelurahan: str
     location_detail: str
     latitude: float
     longitude: float
+    severity_class: str
     blockage_percentage: float
     assigned_team: Optional[str] = None
     status: str = "pending"           # pending / in_progress / completed
@@ -74,9 +81,12 @@ class DashboardSummary(BaseModel):
     total_high_risk_areas: int
     total_completed_today: int
     total_citizen_reports: int
-    risk_scores: List[FloodRiskScore]
+    risk_scores: List[FloodRiskScore]     # hanya kelurahan yang punya laporan, urut skor
+    no_data_count: int                    # kelurahan resmi tanpa laporan ("belum ada data")
+    total_kelurahan: int
     active_alerts: List[AlertNotification]
     maintenance_queue: List[MaintenanceTask]
+    formula: dict
     last_updated: datetime
 
 

@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Upload
 
 from app.auth import CurrentUser, get_current_user, require_dlh
 from app.models.schemas import UploadResponse
-from app.services import db_service, wilayah
+from app.services import db_service, priority, wilayah
 from app.services.yolo_service import detect_blockage
 from app.utils.image_preprocess import preprocess_image
 from app.utils.photo_privacy import InvalidImage, clean_photo, in_jakarta
@@ -19,16 +19,6 @@ MAX_NOTE_CHARS = 500
 ALLOWED_TYPES = {"image/jpeg", "image/jpg", "image/png"}
 # Titik perkiraan kalau tidak ada GPS sama sekali (Monas).
 DEFAULT_LOCATION = (-6.2088, 106.8456)
-
-
-def _risk_level(blockage_pct: float) -> str:
-    if blockage_pct < 25:
-        return "low"
-    if blockage_pct < 50:
-        return "moderate"
-    if blockage_pct < 75:
-        return "high"
-    return "critical"
 
 
 def _new_report_id() -> str:
@@ -93,7 +83,8 @@ async def upload_drainage_photo(
         raise HTTPException(status_code=500, detail=f"Gagal memproses gambar: {e}")
 
     blockage_pct = result["blockage_percentage"]
-    risk_level = _risk_level(blockage_pct)
+    # Label laporan = terjemahan langsung kelas keparahan dari AI (lihat priority.py).
+    risk_level = priority.SEVERITY_RISK_LEVEL[result["severity_class"]]
 
     detection_id = _new_report_id()
     photo_path = f"{user.id}/{detection_id}.{photo.ext}"

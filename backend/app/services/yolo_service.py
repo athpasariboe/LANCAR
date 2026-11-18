@@ -1,6 +1,5 @@
 import numpy as np
 import os
-import random
 import json
 
 from app.services import waste_service
@@ -25,13 +24,11 @@ try:
         MODEL_AVAILABLE = True
         print(f"✅ Severity classifier (ONNX) loaded: {SEVERITY_MODEL_PATH}")
     else:
-        print(f"⚠️  Severity classifier belum ada di {SEVERITY_MODEL_PATH} — pakai mode simulasi")
+        print(f"⚠️  Severity classifier belum ada di {SEVERITY_MODEL_PATH} — upload foto akan ditolak")
 except ImportError:
-    print("⚠️  onnxruntime belum terinstall — severity pakai mode simulasi")
+    print("⚠️  onnxruntime belum terinstall — upload foto akan ditolak")
 except Exception as e:
-    print(f"⚠️  Severity classifier load error: {e} — pakai mode simulasi")
-
-SEVERITY_CLASSES_ORDER = ["clear", "partial", "blocked", "severely_blocked"]
+    print(f"⚠️  Severity classifier load error: {e} — upload foto akan ditolak")
 
 # titik tengah rentang persentase tiap kelas — dipakai untuk hitung blockage_percentage
 # sebagai expected value dari distribusi confidence model (bukan cuma kelas top-1)
@@ -47,17 +44,16 @@ def detect_blockage(image: np.ndarray) -> dict:
     """
     Deteksi tingkat sumbatan drainase dari gambar.
 
-    Kalau model sudah ada -> pakai severity classifier (ONNX) yang sudah di-fine-tune.
-    Kalau belum -> pakai simulasi untuk development/testing.
+    Memakai severity classifier (ONNX). Tidak ada hasil acak: kalau model tidak
+    tersedia atau gagal, fungsi ini melempar error dan laporan tidak disimpan.
 
     Returns:
         dict dengan blockage_percentage, severity_class,
         waste_type, dan confidence_score
     """
-    if MODEL_AVAILABLE:
-        return _detect_with_model(image)
-    else:
-        return _detect_simulation(image)
+    if not MODEL_AVAILABLE:
+        raise RuntimeError("Model keparahan (severity classifier) tidak tersedia di server.")
+    return _detect_with_model(image)
 
 
 def _preprocess(image: np.ndarray) -> np.ndarray:
@@ -80,59 +76,28 @@ def _softmax(x):
 
 def _detect_with_model(image: np.ndarray) -> dict:
     """Deteksi menggunakan severity classifier yang sudah ditraining."""
-    try:
-        input_tensor = _preprocess(image)
-        input_name = session.get_inputs()[0].name
-        outputs = session.run(None, {input_name: input_tensor})
-        probs = outputs[0][0]
-        if not np.isclose(probs.sum(), 1.0, atol=0.05):
-            probs = _softmax(probs)
+    input_tensor = _preprocess(image)
+    input_name = session.get_inputs()[0].name
+    outputs = session.run(None, {input_name: input_tensor})
+    probs = outputs[0][0]
+    if not np.isclose(probs.sum(), 1.0, atol=0.05):
+        probs = _softmax(probs)
 
-        top_idx = int(np.argmax(probs))
-        confidence = float(probs[top_idx])
-        severity = class_names.get(top_idx, "clear")
+    top_idx = int(np.argmax(probs))
+    confidence = float(probs[top_idx])
+    severity = class_names[top_idx]
 
-        # blockage % = expected value (confidence tiap kelas x titik tengah rentangnya)
-        blockage_pct = sum(
-            float(probs[idx]) * CLASS_MIDPOINT.get(class_names.get(idx, "clear"), 0.0)
-            for idx in range(len(probs))
-        )
-        blockage_pct = min(100.0, max(0.0, blockage_pct))
-
-        return {
-            "blockage_percentage": round(blockage_pct, 1),
-            "severity_class": severity,
-            "waste_type": waste_service.predict_waste_type(image),
-            "confidence_score": round(confidence, 3),
-        }
-    except Exception as e:
-        print(f"Severity classification error: {e}")
-        return _detect_simulation(image)
-
-
-def _detect_simulation(image: np.ndarray) -> dict:
-    """
-    Mode simulasi — dipakai saat model belum ditraining.
-    Menghasilkan hasil deteksi acak yang realistis untuk testing.
-    """
-    weights = [0.15, 0.35, 0.35, 0.15]
-    severity_idx = random.choices(range(4), weights=weights)[0]
-    severity = SEVERITY_CLASSES_ORDER[severity_idx]
-
-    blockage_ranges = {
-        "clear": (0, 20),
-        "partial": (20, 50),
-        "blocked": (50, 75),
-        "severely_blocked": (75, 100)
-    }
-
-    low, high = blockage_ranges[severity]
-    blockage_pct = round(random.uniform(low, high), 1)
-    confidence = round(random.uniform(0.72, 0.97), 3)
+    # Perkiraan % sumbatan = rata-rata tertimbang titik tengah rentang tiap kelas.
+    # Hanya untuk ditampilkan; skor prioritas memakai kelas keparahan (priority.py).
+    blockage_pct = sum(
+        float(probs[idx]) * CLASS_MIDPOINT[class_names[idx]]
+        for idx in range(len(probs))
+    )
+    blockage_pct = min(100.0, max(0.0, blockage_pct))
 
     return {
-        "blockage_percentage": blockage_pct,
+        "blockage_percentage": round(blockage_pct, 1),
         "severity_class": severity,
         "waste_type": waste_service.predict_waste_type(image),
-        "confidence_score": confidence
+        "confidence_score": round(confidence, 3),
     }

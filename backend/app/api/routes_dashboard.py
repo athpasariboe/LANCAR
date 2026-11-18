@@ -1,48 +1,23 @@
-from fastapi import APIRouter, Depends
 from datetime import datetime, timezone, timedelta
+
+from fastapi import APIRouter, Depends
 
 from app.auth import require_dlh
 from app.models.schemas import (
+    AlertNotification,
     DashboardSummary,
     FloodRiskScore,
-    AlertNotification,
     MaintenanceTask,
 )
-from app.services import db_service
-from app.services.lstm_service import predict_all_kelurahan
+from app.services import db_service, priority
 
 # Seluruh dashboard hanya untuk petugas DLH.
 router = APIRouter(dependencies=[Depends(require_dlh)])
 WIB = timezone(timedelta(hours=7))
 
-# lstm_service.py tidak menyimpan kecamatan, jadi dipetakan manual di sini
-KELURAHAN_KECAMATAN = {
-    "Pluit":         "Penjaringan",
-    "Koja":          "Koja",
-    "Tambora":       "Tambora",
-    "Cilincing":     "Cilincing",
-    "Palmerah":      "Palmerah",
-    "Penjaringan":   "Penjaringan",
-    "Mampang":       "Mampang Prapatan",
-    "Senen":         "Senen",
-    "Tebet":         "Tebet",
-    "Pasar Minggu":  "Pasar Minggu",
-}
-
-
-def read_detections():
-    rows, _total = db_service.list_reports()
-    return rows
-
-
-def detection_stats_per_kelurahan(detections, kelurahan):
-    matches = [d for d in detections if d.get("kelurahan") == kelurahan]
-    total_points = len([d for d in matches if d.get("status") != "handled"])
-    avg_pct = (
-        sum(d.get("blockage_percentage", 0) for d in matches) / len(matches)
-        if matches else 0.0
-    )
-    return total_points, round(avg_pct, 1)
+LEVEL_ID = {"low": "rendah", "moderate": "sedang", "high": "tinggi", "critical": "kritis"}
+QUEUE_SIZE = 10
+P1_MIN_PRIORITY = 3.0  # mis. "sangat tersumbat" di mana saja, atau "tersumbat" di wilayah rawan banjir
 
 
 @router.get("/")
@@ -52,96 +27,78 @@ def dashboard_root():
 
 @router.get("/summary", response_model=DashboardSummary)
 def get_dashboard_summary():
-    detections = read_detections()
+    reports, _ = db_service.list_reports()
     now = datetime.now(WIB)
     today_str = now.strftime("%Y-%m-%d")
 
-    # ── Metric cards ─────────────────────────────────────────
-    total_active_blockages = len(
-        [d for d in detections if d.get("status") != "handled"]
-    )
-    total_completed_today = len(
-        [
-            d for d in detections
-            if d.get("status") == "handled"
-            and str(d.get("timestamp", "")).startswith(today_str)
-        ]
-    )
-    total_citizen_reports = len(detections)
+    # ── Kartu angka ──────────────────────────────────────────
+    open_reports = [r for r in reports if r.get("status") != "handled"]
+    total_completed_today = len([
+        r for r in reports
+        if r.get("status") == "handled"
+        and r.get("handled_at")
+        and datetime.fromisoformat(r["handled_at"]).astimezone(WIB).strftime("%Y-%m-%d") == today_str
+    ])
 
-    # ── Risk score per kelurahan (dari LSTM service) ────────
-    # Kirim rata-rata blockage asli per kelurahan supaya prediksi tidak pakai angka random
-    blockage_input = {}
-    for k in KELURAHAN_KECAMATAN:
-        _, avg = detection_stats_per_kelurahan(detections, k)
-        if avg > 0:
-            blockage_input[k] = avg
+    # ── Skor per kelurahan (formula tetap) ───────────────────
+    with_data, no_data = priority.area_scores(reports)
+    risk_scores = [FloodRiskScore(**a) for a in with_data]
+    high_areas = [a for a in with_data if a["risk_level"] in ("high", "critical")]
 
-    raw_risk = predict_all_kelurahan(blockage_input)
-    risk_scores = []
-    for r in raw_risk:
-        kelurahan = r.get("kelurahan", "-")
-        total_points, avg_pct = detection_stats_per_kelurahan(detections, kelurahan)
-        risk_scores.append(
-            FloodRiskScore(
-                kelurahan=kelurahan,
-                kecamatan=KELURAHAN_KECAMATAN.get(kelurahan, "-"),
-                risk_score=r.get("risk_score", 0),
-                risk_level=r.get("risk_level", "low"),
-                total_blockage_points=total_points,
-                avg_blockage_percentage=avg_pct,
-                rainfall_forecast_mm=r.get("rainfall_mm", 0),
-                last_updated=now,
-            )
-        )
-
-    total_high_risk_areas = len(
-        [r for r in risk_scores if r.risk_level in ("high", "critical")]
-    )
-
-    # ── Alert otomatis — diturunkan dari risk score tinggi/kritis ──
+    # ── Peringatan: kelurahan dengan level tinggi/kritis ─────
     active_alerts = [
         AlertNotification(
-            alert_id=f"ALERT-{r.kelurahan.upper().replace(' ', '-')}",
-            kelurahan=r.kelurahan,
-            risk_score=r.risk_score,
-            risk_level=r.risk_level,
-            message=f"Risiko {r.risk_level} — skor {r.risk_score:.0f}/100",
+            alert_id=f"ALERT-{a['kelurahan_kode']}",
+            kelurahan=a["kelurahan"],
+            risk_score=a["risk_score"],
+            risk_level=a["risk_level"],
+            message=(f"Risiko {LEVEL_ID[a['risk_level']]} — skor {a['risk_score']:g}/100, "
+                     f"{a['open_reports']} laporan belum ditangani"
+                     + (" (wilayah rawan " + "/".join(a["flood_prone_categories"]) + ")" if a["flood_prone"] else "")),
             triggered_at=now,
             is_acknowledged=False,
         )
-        for r in risk_scores
-        if r.risk_level in ("high", "critical")
+        for a in high_areas
     ]
 
-    # ── Antrian maintenance — diturunkan dari laporan warga yang belum ditangani ──
-    pending_high_priority = [
-        d for d in detections
-        if d.get("status") == "pending" and d.get("risk_level") in ("high", "critical")
-    ]
+    # ── Antrian pemeliharaan: kasus terbuka, urut prioritas formula ──
+    ranked = []
+    for r in open_reports:
+        p = priority.case_priority(r["severity_class"], 1, r.get("kelurahan_kode"))
+        if p["priority"] > 0:
+            ranked.append((p, r))
+    ranked.sort(key=lambda pr: (-pr[0]["priority"], pr[1].get("timestamp") or ""))
+
     maintenance_queue = [
         MaintenanceTask(
-            task_id=d["id"],
-            priority=1 if d.get("risk_level") == "critical" else 2,
-            kelurahan=d.get("kelurahan", "-"),
-            location_detail=d.get("reporter_note") or f"Titik laporan warga — {d.get('kelurahan', '-')}",
-            latitude=d.get("latitude", 0.0),
-            longitude=d.get("longitude", 0.0),
-            blockage_percentage=d.get("blockage_percentage", 0.0),
+            task_id=r["id"],
+            priority=1 if p["priority"] >= P1_MIN_PRIORITY else 2,
+            priority_score=p["priority"],
+            priority_explanation=(f"{p['severity_weight']} × {p['confirmation_factor']:g} × "
+                                  f"{p['flood_prone_factor']:g} = {p['priority']:g}"),
+            kelurahan=r.get("kelurahan", "-"),
+            location_detail=r.get("reporter_note") or f"Titik laporan warga — {r.get('kelurahan', '-')}",
+            latitude=r.get("latitude", 0.0),
+            longitude=r.get("longitude", 0.0),
+            severity_class=r["severity_class"],
+            blockage_percentage=r.get("blockage_percentage", 0.0),
             assigned_team=None,
             status="pending",
-            created_at=d.get("timestamp", now.isoformat()),
+            created_at=r.get("timestamp") or now,
         )
-        for d in pending_high_priority[:10]
+        for p, r in ranked[:QUEUE_SIZE]
     ]
 
     return DashboardSummary(
-        total_active_blockages=total_active_blockages,
-        total_high_risk_areas=total_high_risk_areas,
+        total_active_blockages=len(open_reports),
+        total_high_risk_areas=len(high_areas),
         total_completed_today=total_completed_today,
-        total_citizen_reports=total_citizen_reports,
+        total_citizen_reports=len(reports),
         risk_scores=risk_scores,
+        no_data_count=len(no_data),
+        total_kelurahan=len(with_data) + len(no_data),
         active_alerts=active_alerts,
         maintenance_queue=maintenance_queue,
+        formula=priority.formula_description(),
         last_updated=now,
     )
