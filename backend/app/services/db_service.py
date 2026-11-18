@@ -17,7 +17,7 @@ PHOTO_BUCKET = "report-photos"
 # Kolom yang boleh keluar ke frontend. user_id, photo_path, handled_by sengaja
 # tidak ikut: frontend tidak butuh, dan makin sedikit data pribadi makin aman.
 REPORT_COLUMNS = (
-    "id,kelurahan,kecamatan,latitude,longitude,blockage_percentage,severity_class,"
+    "id,kelurahan,kecamatan,latitude,longitude,location_source,blockage_percentage,severity_class,"
     "waste_type,confidence_score,risk_level,reporter_note,status,created_at,handled_at"
 )
 
@@ -149,10 +149,27 @@ def mark_handled(report_id: str, handled_by: str) -> Optional[dict]:
 
 # ── Photos (Supabase Storage, bucket privat) ─────────────────────────────────
 
-def upload_photo(path: str, data: bytes, content_type: str) -> str:
+def upload_photo(path: str, data: bytes, content_type: str, *, overwrite: bool = False) -> str:
     _request("POST", f"/storage/v1/object/{PHOTO_BUCKET}/{path}", "Mengunggah foto",
-             content=data, headers={"Content-Type": content_type, "x-upsert": "false"})
+             content=data, headers={"Content-Type": content_type,
+                                    "x-upsert": "true" if overwrite else "false"})
     return path
+
+
+def download_photo(path: str) -> bytes:
+    return _request("GET", f"/storage/v1/object/{PHOTO_BUCKET}/{path}", "Mengunduh foto").content
+
+
+def list_photo_paths() -> list[tuple[str, str]]:
+    """(report id, photo_path) untuk semua laporan yang punya foto."""
+    resp = _request("GET", "/rest/v1/reports", "Membaca laporan",
+                    params={"select": "id,photo_path", "photo_path": "not.is.null"})
+    return [(r["id"], r["photo_path"]) for r in resp.json()]
+
+
+def set_photo_path(report_id: str, photo_path: str) -> None:
+    _request("PATCH", "/rest/v1/reports", "Memperbarui laporan",
+             params={"id": f"eq.{report_id}"}, json={"photo_path": photo_path})
 
 
 def delete_photo(path: str) -> None:

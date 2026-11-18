@@ -9,18 +9,16 @@ from app.models.schemas import UploadResponse
 from app.services import db_service
 from app.services.yolo_service import detect_blockage
 from app.utils.image_preprocess import preprocess_image
+from app.utils.photo_privacy import InvalidImage, clean_photo, in_jakarta
 
 router = APIRouter()
 WIB = timezone(timedelta(hours=7))
 
 MAX_FILE_BYTES = 5 * 1024 * 1024
 MAX_NOTE_CHARS = 500
-# content type -> (content type baku, ekstensi file)
-ALLOWED_TYPES = {
-    "image/jpeg": ("image/jpeg", "jpg"),
-    "image/jpg":  ("image/jpeg", "jpg"),
-    "image/png":  ("image/png", "png"),
-}
+ALLOWED_TYPES = {"image/jpeg", "image/jpg", "image/png"}
+# Titik perkiraan kalau tidak ada GPS sama sekali (Monas).
+DEFAULT_LOCATION = (-6.2088, 106.8456)
 
 
 def _risk_level(blockage_pct: float) -> str:
@@ -43,19 +41,20 @@ def _new_report_id() -> str:
 
 @router.post("/upload", response_model=UploadResponse)
 async def upload_drainage_photo(
-    file:          UploadFile     = File(...),
-    latitude:      float          = Form(..., ge=-90, le=90),
-    longitude:     float          = Form(..., ge=-180, le=180),
-    kelurahan:     str            = Form(..., min_length=1, max_length=100),
-    kecamatan:     str            = Form(..., min_length=1, max_length=100),
-    reporter_note: Optional[str]  = Form(None),
-    user:          CurrentUser    = Depends(get_current_user),
+    file:          UploadFile       = File(...),
+    latitude:      Optional[float]  = Form(None, ge=-90, le=90),
+    longitude:     Optional[float]  = Form(None, ge=-180, le=180),
+    kelurahan:     str              = Form(..., min_length=1, max_length=100),
+    kecamatan:     str              = Form(..., min_length=1, max_length=100),
+    reporter_note: Optional[str]    = Form(None),
+    user:          CurrentUser      = Depends(get_current_user),
 ):
     """Warga (atau petugas) yang sudah login mengirim foto drainase.
-    Identitas pelapor diambil dari token login, bukan dari form."""
+    - Identitas pelapor diambil dari token login, bukan dari form.
+    - latitude/longitude diisi frontend hanya kalau GPS perangkat berhasil.
+    - Metadata foto (termasuk GPS) dihapus sebelum dianalisis dan disimpan."""
     if file.content_type not in ALLOWED_TYPES:
         raise HTTPException(status_code=400, detail="Format file tidak didukung. Gunakan JPG atau PNG.")
-    content_type, ext = ALLOWED_TYPES[file.content_type]
 
     contents = await file.read()
     if len(contents) > MAX_FILE_BYTES:
@@ -66,9 +65,22 @@ async def upload_drainage_photo(
         raise HTTPException(status_code=400, detail=f"Catatan terlalu panjang. Maksimal {MAX_NOTE_CHARS} karakter.")
 
     try:
-        processed = preprocess_image(contents)
-    except Exception:
+        photo = clean_photo(contents)
+    except InvalidImage:
         raise HTTPException(status_code=400, detail="File bukan gambar yang valid.")
+    del contents  # foto asli (dengan metadata) tidak dipakai lagi
+
+    # Lokasi: GPS perangkat > GPS dari foto (kalau di Jakarta) > titik perkiraan.
+    if latitude is not None and longitude is not None:
+        location_source = "gps"
+    elif photo.gps and in_jakarta(*photo.gps):
+        latitude, longitude = photo.gps
+        location_source = "photo"
+    else:
+        latitude, longitude = DEFAULT_LOCATION
+        location_source = "default"
+
+    processed = preprocess_image(photo.data)
 
     try:
         result = detect_blockage(processed)
@@ -79,8 +91,8 @@ async def upload_drainage_photo(
     risk_level = _risk_level(blockage_pct)
 
     detection_id = _new_report_id()
-    photo_path = f"{user.id}/{detection_id}.{ext}"
-    db_service.upload_photo(photo_path, contents, content_type)
+    photo_path = f"{user.id}/{detection_id}.{photo.ext}"
+    db_service.upload_photo(photo_path, photo.data, photo.content_type)
 
     try:
         db_service.insert_report({
@@ -90,6 +102,7 @@ async def upload_drainage_photo(
             "kecamatan":           kecamatan.strip(),
             "latitude":            latitude,
             "longitude":           longitude,
+            "location_source":     location_source,
             "blockage_percentage": blockage_pct,
             "severity_class":      result["severity_class"],
             "waste_type":          result.get("waste_type"),
@@ -109,6 +122,7 @@ async def upload_drainage_photo(
         blockage_percentage=blockage_pct,
         severity_class=result["severity_class"],
         risk_level=risk_level,
+        location_source=location_source,
     )
 
 

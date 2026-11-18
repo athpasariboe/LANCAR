@@ -90,3 +90,4 @@ class UploadResponse(BaseModel):
     blockage_percentage: Optional[float] = None
     severity_class: Optional[str] = None
     risk_level: Optional[str] = None
+    location_source: Optional[str] = None  # gps / photo / default

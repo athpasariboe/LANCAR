@@ -154,8 +154,12 @@ export default function UploadPWA() {
 
     const formData = new FormData()
     formData.append('file', file)
-    formData.append('latitude', coords.latitude)
-    formData.append('longitude', coords.longitude)
+    // Koordinat hanya dikirim kalau GPS perangkat berhasil. Kalau tidak, backend
+    // memakai GPS dari data foto (lalu menghapusnya dari file) atau titik perkiraan.
+    if (gpsStatus === 'success') {
+      formData.append('latitude', coords.latitude)
+      formData.append('longitude', coords.longitude)
+    }
     formData.append('kelurahan', kelurahan)
     formData.append('kecamatan', kecamatan)
     if (note) formData.append('reporter_note', note.trim())
@@ -328,11 +332,12 @@ export default function UploadPWA() {
                 <div className="gps-status success">✓ Lokasi terkunci ({coords.latitude.toFixed(4)}, {coords.longitude.toFixed(4)})</div>
               )}
               {gpsStatus === 'error' && (
-                <div className="gps-status error">⚠️ Gagal ambil lokasi GPS. Pakai lokasi Jakarta default.</div>
+                <div className="gps-status error">⚠️ Gagal ambil lokasi GPS. Lokasi akan diambil dari data foto (kalau ada), atau dipakai titik perkiraan.</div>
               )}
               {gpsStatus === 'idle' && (
-                <div className="gps-status idle">Belum diaktifkan — akan pakai lokasi default Jakarta.</div>
+                <div className="gps-status idle">Belum diaktifkan — lokasi akan diambil dari data foto (kalau ada), atau dipakai titik perkiraan.</div>
               )}
+              <div className="gps-status idle">🔒 Data lokasi & metadata lain di dalam file foto dihapus sebelum foto disimpan.</div>
             </div>
 
             <div className="form-group">
