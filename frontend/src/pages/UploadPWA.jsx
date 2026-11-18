@@ -1,10 +1,8 @@
 import { useState, useRef } from 'react'
-import axios from 'axios'
 import { useAuth } from '../AuthContext'
 import Navbar from '../components/Navbar'
+import { api } from '../utils/apiClient'
 import './UploadPWA.css'
-
-import { API_URL as API } from '../config'
 
 // HARUS sinkron dengan KELURAHAN_LIST di lstm_service.py dan
 // KELURAHAN_KECAMATAN di routes_dashboard.py — kalau warga lapor
@@ -48,7 +46,7 @@ const LOADING_STEPS = [
 ]
 
 export default function UploadPWA() {
-  const { user, profile } = useAuth()
+  const { profile } = useAuth()
   const fileInputRef = useRef(null)
 
   const isDlhRole = profile?.role === 'dlh_manager' || profile?.role === 'dlh_operator'
@@ -161,11 +159,10 @@ export default function UploadPWA() {
     formData.append('kelurahan', kelurahan)
     formData.append('kecamatan', kecamatan)
     if (note) formData.append('reporter_note', note.trim())
-    formData.append('user_id', user?.id || '')
-    formData.append('user_email', user?.email || '')
+    // Identitas pelapor tidak dikirim lewat form: backend membacanya dari token login.
 
     try {
-      const res = await axios.post(`${API}/api/detection/upload`, formData, {
+      const res = await api.post('/api/detection/upload', formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
         timeout: 30000
       })

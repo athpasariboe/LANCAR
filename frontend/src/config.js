@@ -5,8 +5,14 @@
 
 const read = (name) => (import.meta.env[name] || '').trim()
 
+// Hanya ambil "https://<ref>.supabase.co". Dashboard Supabase juga menampilkan
+// alamat seperti ".../rest/v1/" — kalau itu yang tersalin, path-nya dibuang.
+const originOf = (url) => {
+  try { return url ? new URL(url).origin : '' } catch { return '' }
+}
+
 export const API_URL           = read('VITE_API_URL').replace(/\/+$/, '')
-export const SUPABASE_URL      = read('VITE_SUPABASE_URL').replace(/\/+$/, '')
+export const SUPABASE_URL      = originOf(read('VITE_SUPABASE_URL'))
 export const SUPABASE_ANON_KEY = read('VITE_SUPABASE_ANON_KEY')
 
 export const missingConfig = [

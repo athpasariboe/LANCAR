@@ -1,8 +1,10 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 from datetime import datetime
+from app.auth import require_dlh
 from app.services.lstm_service import predict_flood_risk, predict_all_kelurahan
 
-router = APIRouter()
+# Skor risiko hanya untuk petugas DLH. (Isi skor diganti formula di fix #4/#5.)
+router = APIRouter(dependencies=[Depends(require_dlh)])
 
 @router.get("/")
 def risk_root():

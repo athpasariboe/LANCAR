@@ -37,6 +37,8 @@ export function AuthProvider({ children }) {
   }
 
   const signOut = async () => {
+    // Versi lama aplikasi menyimpan respons API di cache ini; hapus saat logout.
+    if ('caches' in window) await caches.delete('drain-eye-api-cache').catch(() => {})
     await supabase.auth.signOut()
     window.location.href = '/login'
   }

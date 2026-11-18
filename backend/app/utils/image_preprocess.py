@@ -1,20 +1,24 @@
 from PIL import Image
+import io
 import numpy as np
 import os
 
 
-def preprocess_image(image_path: str, target_size: tuple = (640, 640)) -> np.ndarray:
+def preprocess_image(source, target_size: tuple = (640, 640)) -> np.ndarray:
     """
-    Preprocessing gambar sebelum masuk ke model YOLOv8.
-    - Resize ke 640x640 (standar YOLOv8)
+    Preprocessing gambar sebelum masuk ke model.
+    `source` boleh path file atau isi file (bytes).
+    - Resize ke 640x640
     - Normalisasi pixel ke range 0-1
     - Convert ke RGB kalau RGBA/grayscale
     """
 
-    if not os.path.exists(image_path):
-        raise FileNotFoundError(f"File tidak ditemukan: {image_path}")
-
-    img = Image.open(image_path)
+    if isinstance(source, (bytes, bytearray)):
+        img = Image.open(io.BytesIO(source))
+    else:
+        if not os.path.exists(source):
+            raise FileNotFoundError(f"File tidak ditemukan: {source}")
+        img = Image.open(source)
 
     if img.mode != "RGB":
         img = img.convert("RGB")

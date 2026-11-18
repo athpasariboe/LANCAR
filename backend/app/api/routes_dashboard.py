@@ -1,21 +1,19 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 from datetime import datetime, timezone, timedelta
-import json
-import os
 
+from app.auth import require_dlh
 from app.models.schemas import (
     DashboardSummary,
     FloodRiskScore,
     AlertNotification,
     MaintenanceTask,
 )
+from app.services import db_service
 from app.services.lstm_service import predict_all_kelurahan
 
-router = APIRouter()
+# Seluruh dashboard hanya untuk petugas DLH.
+router = APIRouter(dependencies=[Depends(require_dlh)])
 WIB = timezone(timedelta(hours=7))
-
-# File ini sama persis dengan yang dipakai routes_detection.py
-DETECTION_DB_FILE = "detections.json"
 
 # lstm_service.py tidak menyimpan kecamatan, jadi dipetakan manual di sini
 KELURAHAN_KECAMATAN = {
@@ -33,10 +31,8 @@ KELURAHAN_KECAMATAN = {
 
 
 def read_detections():
-    if not os.path.exists(DETECTION_DB_FILE):
-        return []
-    with open(DETECTION_DB_FILE, "r") as f:
-        return json.load(f)
+    rows, _total = db_service.list_reports()
+    return rows
 
 
 def detection_stats_per_kelurahan(detections, kelurahan):

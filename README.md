@@ -21,7 +21,45 @@ presentation).
 - Git
 - A Supabase project of your own (free tier is fine)
 
-## 1. Backend (FastAPI)
+## 1. Supabase (login, database, photo storage)
+
+1. Create a project at https://supabase.com (free tier, region Southeast Asia/Singapore).
+2. Open **SQL Editor > New query**, paste the whole of
+   [`supabase/001_init.sql`](supabase/001_init.sql) and click **Run**. It creates:
+   - `profiles`: one row per user with their `role` (`warga`, `dlh_operator`,
+     `dlh_manager`). A trigger adds the row on sign-up, always as `warga`.
+   - `reports`: one row per citizen photo. **No e-mail is stored**, only the user id.
+   - `report-photos`: a private storage bucket (JPEG/PNG, max 5 MB).
+   - Row Level Security: browsers can only read their own profile row. Reports and
+     photos are reachable only through the backend, which checks the login token
+     and role on every request. Nobody can change their own role.
+3. Optional for testing: **Authentication > Sign In / Providers > Email**, turn off
+   **Confirm email** so test accounts can log in without clicking an e-mail link.
+4. Copy the keys (Project Settings > API Keys) into the `.env` files below.
+
+**Making a DLH account:** register normally in the app, then run in the SQL Editor
+(edit the e-mail):
+
+```sql
+update public.profiles set role = 'dlh_manager'   -- or 'dlh_operator'
+where id = (select id from auth.users where email = 'staff@example.com');
+```
+
+The user must log out and in again (the backend remembers roles for up to 60 s).
+
+### Who can do what
+
+| Action | warga | dlh_operator / dlh_manager |
+|--------|:-----:|:--------------------------:|
+| Upload a photo | ✅ | ✅ |
+| See own reports | ✅ | ✅ (`?mine=true`) |
+| See all reports, dashboard, map, risk, statistics | ❌ | ✅ |
+| Mark a report as handled | ❌ | ✅ |
+
+Every API call except `/` and `/health` needs `Authorization: Bearer <Supabase
+access token>`; the frontend adds it automatically. Without it the API answers 401.
+
+## 2. Backend (FastAPI)
 
 ```powershell
 cd backend
@@ -36,11 +74,12 @@ venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
 | Variable | Meaning |
 |----------|---------|
 | `ALLOWED_ORIGINS` | Frontend addresses allowed to call the API, comma-separated. Default `http://localhost:5173`. Add your deployed frontend URL here. |
-| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Used from fix #1/#2 (login check, database). The service role key is secret: backend only. |
+| `SUPABASE_URL` | Supabase Project URL (`https://<ref>.supabase.co`; a trailing `/rest/v1/` is ignored) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase **secret** key (`sb_secret_...`) or legacy `service_role` key. Bypasses Row Level Security: backend only, never in the frontend or in git. |
 | `GEMINI_API_KEY`, `GEMINI_MODEL` | Used from fix #7 (photo check). |
 
-Run the commands from inside `backend/`: the API stores uploads in `backend/uploads/`
-and, in the original version, reports in `backend/detections.json` (both git-ignored).
+Reports are stored in the Supabase `reports` table and photos in the
+`report-photos` bucket, so nothing is lost when the backend is redeployed.
 
 Check it works: open http://127.0.0.1:8000/health (should say `healthy`) and the
 interactive API docs at http://127.0.0.1:8000/docs.
@@ -49,7 +88,7 @@ The ONNX models are loaded from `model/` at startup; the console prints
 `Severity classifier (ONNX) loaded` and `Waste classifier (ONNX) loaded`.
 If they are missing the API falls back to random "simulation" results.
 
-## 2. Frontend (React + Vite)
+## 3. Frontend (React + Vite)
 
 ```powershell
 cd frontend
@@ -77,27 +116,20 @@ and redeploy.
 `.env` files are git-ignored; only the `.env.example` templates are committed.
 Never commit keys or tokens.
 
-## 3. Supabase
-
-The frontend expects a `profiles` table with one row per user:
-
-| Column | Type | Notes |
-|--------|------|-------|
-| `id` | `uuid` (= `auth.users.id`) | primary key |
-| `full_name` | `text` | from sign-up form |
-| `role` | `text` | `warga` (default), `dlh_operator` or `dlh_manager` |
-
-New sign-ups are citizens (`warga`). Give DLH staff their role by editing the row in
-the Supabase table editor. A SQL setup script (tables, row-level security, sign-up
-trigger) will be added with fixes #1 and #2.
+The installed app (PWA) caches pages and scripts for offline use, but never API
+responses: they contain logged-in data and would stay on a shared phone after logout.
 
 ## Project layout
 
 ```
+supabase/001_init.sql            database tables, storage bucket, access rules
 backend/app/main.py              FastAPI app, CORS, routers
+backend/app/auth.py              login token + role check for every request
 backend/app/api/                 routes: detection, dashboard, risk
-backend/app/services/            severity + waste classifiers, risk scoring
+backend/app/services/            Supabase data access, severity + waste classifiers, risk scoring
 backend/app/utils/               image preprocessing
+frontend/src/config.js           settings from frontend/.env
+frontend/src/utils/apiClient.js  API client that adds the login token
 frontend/src/pages/              Upload (warga), History, Dashboard, Peta, Alert, Analitik, Laporan
 frontend/public/data/            Jakarta boundary GeoJSON for the map
 model/                           ONNX models and training scripts
@@ -105,8 +137,11 @@ model/                           ONNX models and training scripts
 
 ## Status
 
-The original code is in the first git commit. Known issues being fixed (see the
-commit history for progress): no authentication on the report API, reports stored
-in a JSON file, photo GPS metadata kept, random values in risk scores, LSTM on
-synthetic data, only 10 hard-coded areas, any image accepted as a drain, colleague's
-backend/Supabase hard-coded, empty placeholder files.
+The original code is in the first git commit; see the commit history for each fix.
+
+Done: settings in `.env` (fix 8); reports in the Supabase database (fix 2); login
+and role checked by the backend, no e-mails stored or shown (fix 1).
+
+Still to fix: photo GPS metadata kept (3), only 10 hard-coded areas (6), random
+values in risk scores (4), LSTM on synthetic data (5), any image accepted as a
+drain (7), empty placeholder files (9).

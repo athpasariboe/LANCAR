@@ -31,18 +31,13 @@ export default defineConfig(({ mode }) => {
         },
         workbox: {
           // Cache halaman/JS/CSS statis otomatis (app shell) supaya bisa dibuka walau offline.
-          // Untuk data API, pakai NetworkFirst: coba online dulu max 8 detik,
-          // kalau gagal/timeout baru pakai data cache terakhir — bukan data kosong.
+          // Respons API TIDAK di-cache: isinya data yang butuh login, dan cache
+          // service worker tetap ada di perangkat setelah logout (bisa terbaca
+          // pengguna berikutnya di HP/komputer yang sama).
           runtimeCaching: [
             {
               urlPattern: ({ url }) => apiUrl !== '' && url.origin === apiUrl,
-              handler: 'NetworkFirst',
-              options: {
-                cacheName: 'drain-eye-api-cache',
-                networkTimeoutSeconds: 8,
-                expiration: { maxEntries: 50, maxAgeSeconds: 60 * 60 * 24 }, // 1 hari
-                cacheableResponse: { statuses: [0, 200] },
-              },
+              handler: 'NetworkOnly',
             },
           ],
         },

@@ -1,10 +1,8 @@
 import { useState, useEffect } from 'react'
-import axios from 'axios'
 import { useAuth } from '../AuthContext'
 import Navbar from '../components/Navbar'
+import { api } from '../utils/apiClient'
 import './History.css'
-
-import { API_URL as API } from '../config'
 
 const SEVERITY_LABELS = {
   clear:            { label: 'Bersih',          color: '#27500A', bg: '#EAF3DE', icon: '✅' },
@@ -51,10 +49,8 @@ export default function History() {
     setLoading(true)
     setLoadError(false)
     try {
-      const url = isDLH
-        ? `${API}/api/detection/history`
-        : `${API}/api/detection/history?user_id=${user.id}`
-      const res = await axios.get(url)
+      // Backend menentukan isi dari token login: warga hanya mendapat laporannya sendiri.
+      const res = await api.get('/api/detection/history')
       setHistory(res.data.data || [])
     } catch (err) {
       setLoadError(true)
@@ -67,7 +63,7 @@ export default function History() {
   const markAsHandled = async (id) => {
     setActionLoadingId(id)
     try {
-      await axios.patch(`${API}/api/detection/history/${id}/handled`)
+      await api.patch(`/api/detection/history/${id}/handled`)
       await fetchHistory()
     } catch (err) {
       alert('Gagal update status. Coba lagi.')
@@ -190,7 +186,6 @@ export default function History() {
                 <div className="hist-item-info">
                   <div className="hist-item-loc">
                     {h.kelurahan}, {h.kecamatan}
-                    {isDLH && h.user_email && <span className="reporter-tag">oleh {h.user_email}</span>}
                   </div>
                   <div className="hist-item-time">{fmtDate(h.timestamp)} • {fmtTime(h.timestamp)}</div>
                 </div>
@@ -215,7 +210,7 @@ export default function History() {
                   </div>
                   {isDLH && (
                     <div className="detail-row">
-                      <span>Dilaporkan oleh</span><span>{h.user_email || 'Anonim'}</span>
+                      <span>Pelapor</span><span>Warga terdaftar (identitas dirahasiakan)</span>
                     </div>
                   )}
                   <div className="detail-row">
