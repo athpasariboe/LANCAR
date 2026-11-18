@@ -165,8 +165,8 @@ export default function Login() {
       <div className="login-card">
         <div className="login-header">
           <div className="login-logo">💧</div>
-          <div className="login-title">DRAIN-EYE</div>
-          <div className="login-sub">Sistem Deteksi Sumbatan Drainase DKI Jakarta</div>
+          <div className="login-title">LANCAR</div>
+          <div className="login-sub">Lapor Saluran &amp; Drainase Warga · DKI Jakarta</div>
         </div>
 
         {mode !== 'forgot' && (

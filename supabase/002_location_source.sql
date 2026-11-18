@@ -1,4 +1,4 @@
--- DRAIN-EYE: where each report's location came from (fix #3)
+-- LANCAR: where each report's location came from (fix #3)
 -- Run once in Supabase > SQL Editor after 001_init.sql. Safe to run again.
 --
 --   gps      : the citizen's browser/phone GPS at upload time

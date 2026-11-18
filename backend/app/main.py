@@ -26,13 +26,13 @@ except DatabaseNotConfigured as e:
     print(f"⚠️  {e} — login & laporan tidak akan berfungsi.")
 
 app = FastAPI(
-    title="DRAIN-EYE API",
-    description="AI-powered drainage blockage detection & flood risk scoring system for DKI Jakarta",
+    title="LANCAR API",
+    description="LANCAR — Lapor Saluran & Drainase Warga: laporan drainase tersumbat dari warga, analisis foto AI, dan prioritas penanganan DLH DKI Jakarta",
     version="1.0.0"
 )
 
 # Alamat frontend yang boleh memanggil API, dipisah koma. Contoh:
-# ALLOWED_ORIGINS=http://localhost:5173,https://drain-eye-kita.vercel.app
+# ALLOWED_ORIGINS=http://localhost:5173,https://lancar-kita.vercel.app
 ALLOWED_ORIGINS = [
     origin.strip().rstrip("/")
     for origin in os.getenv("ALLOWED_ORIGINS", "http://localhost:5173").split(",")
@@ -64,7 +64,7 @@ app.include_router(routes_wilayah.router,   prefix="/api/wilayah",   tags=["Wila
 def root():
     return {
         "status": "online",
-        "project": "DRAIN-EYE",
+        "project": "LANCAR",
         "version": "1.0.0",
         "docs": "/docs"
     }

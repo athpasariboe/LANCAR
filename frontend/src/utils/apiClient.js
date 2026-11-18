@@ -3,7 +3,7 @@ import { API_URL } from '../config'
 import { supabase } from '../supabase'
 
 /**
- * Klien HTTP untuk backend DRAIN-EYE.
+ * Klien HTTP untuk backend LANCAR.
  * Setiap request otomatis membawa token login Supabase
  * (header Authorization: Bearer ...), yang dicek backend sebelum memberi data.
  */

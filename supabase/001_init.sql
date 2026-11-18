@@ -1,4 +1,4 @@
--- DRAIN-EYE: database setup (fixes #1 and #2)
+-- LANCAR: database setup (fixes #1 and #2)
 -- Run once in Supabase > SQL Editor > New query > paste > Run.
 -- Safe to run again: every statement checks whether the object already exists.
 --

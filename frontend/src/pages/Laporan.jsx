@@ -131,9 +131,9 @@ export default function Laporan() {
             <div className="lap-header-doc">
               <div className="lap-logo">💧</div>
               <div>
-                <div className="lap-doc-title">LAPORAN HARIAN DRAIN-EYE</div>
-                <div className="lap-doc-subtitle">Sistem Deteksi Sumbatan Drainase & Skoring Risiko Banjir</div>
-                <div className="lap-doc-sub2">Dinas Lingkungan Hidup DKI Jakarta</div>
+                <div className="lap-doc-title">LAPORAN HARIAN LANCAR</div>
+                <div className="lap-doc-subtitle">Lapor Saluran &amp; Drainase Warga — laporan warga, analisis foto AI, prioritas penanganan</div>
+                <div className="lap-doc-sub2">Untuk Dinas Lingkungan Hidup DKI Jakarta (prototipe)</div>
               </div>
               <div className="lap-date-box">
                 <div className="lap-date-label">Tanggal Laporan</div>
@@ -273,8 +273,8 @@ export default function Laporan() {
 
             {/* FOOTER */}
             <div className="lap-footer">
-              <div>Digenerate oleh sistem DRAIN-EYE — AI-powered Drainage Monitoring System</div>
-              <div>© 2026 Dinas Lingkungan Hidup DKI Jakarta | drain-eye-tbnt.vercel.app</div>
+              <div>Digenerate oleh LANCAR — Lapor Saluran & Drainase Warga</div>
+              <div>Prototipe proyek mata kuliah Sistem Informasi Pemerintahan untuk DLH DKI Jakarta — bukan dokumen resmi</div>
             </div>
           </>
         )}

@@ -8,7 +8,7 @@ export default function ConfigError({ missing }) {
         <div className="login-header">
           <div className="login-logo">⚙️</div>
           <div className="login-title">Konfigurasi belum lengkap</div>
-          <div className="login-sub">DRAIN-EYE belum tahu alamat backend atau Supabase yang dipakai.</div>
+          <div className="login-sub">LANCAR belum tahu alamat backend atau Supabase yang dipakai.</div>
         </div>
         <div className="login-error">
           Variabel berikut belum diisi:

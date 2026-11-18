@@ -100,7 +100,7 @@ def get_current_user(
     role = _role_for(user_id)
     if not role:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,
-                            detail="Profil akun belum ada. Hubungi admin DRAIN-EYE.")
+                            detail="Profil akun belum ada. Hubungi admin LANCAR.")
     return CurrentUser(id=user_id, role=role)
 
 

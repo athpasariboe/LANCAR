@@ -1,10 +1,10 @@
-# DRAIN-EYE
+# LANCAR — Lapor Saluran & Drainase Warga
 
 Citizens photograph clogged drains; AI rates the blockage and waste type; the DLH
 (Dinas Lingkungan Hidup) dashboard shows reports, a map, risk per area, alerts and a
 maintenance queue. Built for a Government Information Systems course project, on top
-of an original version by a colleague (used with permission, credited in the
-presentation).
+of an original version called DRAIN-EYE by a colleague (used with permission,
+credited in the presentation). It is a prototype, not an official DLH system.
 
 | Part | Tech | Folder |
 |------|------|--------|

@@ -15,9 +15,9 @@ export default defineConfig(({ mode }) => {
         registerType: 'autoUpdate',
         includeAssets: ['icon-192.png', 'icon-512.png', 'apple-touch-icon.png'],
         manifest: {
-          name: 'DRAIN-EYE - Deteksi Sumbatan Drainase',
-          short_name: 'DRAIN-EYE',
-          description: 'Sistem deteksi sumbatan drainase & skoring risiko banjir DKI Jakarta',
+          name: 'LANCAR — Lapor Saluran & Drainase Warga',
+          short_name: 'LANCAR',
+          description: 'Lapor saluran & drainase tersumbat di DKI Jakarta: warga memotret, AI menilai, DLH menindaklanjuti',
           start_url: '/upload',
           scope: '/',
           display: 'standalone',

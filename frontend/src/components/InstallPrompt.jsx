@@ -56,7 +56,7 @@ export default function InstallPrompt() {
     <div className="install-prompt">
       <div className="install-prompt-icon">💧</div>
       <div className="install-prompt-text">
-        <div className="install-prompt-title">Install DRAIN-EYE</div>
+        <div className="install-prompt-title">Install LANCAR</div>
         {isIOS ? (
           <div className="install-prompt-sub">
             Tap tombol Share <span className="ios-share-icon">⎋</span> lalu pilih "Add to Home Screen"

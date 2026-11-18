@@ -33,7 +33,7 @@ def load_sql(path: str | None) -> str:
         with open(path, encoding="utf-8") as f:
             return f.read()
     print(f"Mengunduh {SOURCE_URL}")
-    req = urllib.request.Request(SOURCE_URL, headers={"User-Agent": "drain-eye-build-script"})
+    req = urllib.request.Request(SOURCE_URL, headers={"User-Agent": "lancar-build-script"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read().decode("utf-8")
 

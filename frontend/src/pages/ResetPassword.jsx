@@ -77,7 +77,7 @@ export default function ResetPassword() {
       <div className="login-card">
         <div className="login-header">
           <div className="login-logo">💧</div>
-          <div className="login-title">DRAIN-EYE</div>
+          <div className="login-title">LANCAR</div>
           <div className="login-sub">Atur Ulang Password</div>
         </div>
 

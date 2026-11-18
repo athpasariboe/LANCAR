@@ -139,7 +139,7 @@ export default function Dashboard() {
               </div>
             </div>
 
-            <div className="sf-version">DRAIN-EYE v1.0 · DLH DKI Jakarta</div>
+            <div className="sf-version">LANCAR v1.0 · prototipe untuk DLH DKI Jakarta</div>
           </div>
         </nav>
 

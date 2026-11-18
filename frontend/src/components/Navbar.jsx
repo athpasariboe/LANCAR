@@ -32,7 +32,7 @@ export default function Navbar({ title, backHref, showClock = false, showUpload 
         )}
         <span style={{ fontSize: 18 }}>💧</span>
         <span style={{ color: '#E6F1FB', fontSize: 15, fontWeight: 600 }}>
-          {title || 'DRAIN-EYE'}
+          {title || 'LANCAR'}
         </span>
       </div>
 

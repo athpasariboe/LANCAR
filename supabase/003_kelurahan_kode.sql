@@ -1,4 +1,4 @@
--- DRAIN-EYE: official kelurahan code on every report (fix #6)
+-- LANCAR: official kelurahan code on every report (fix #6)
 -- Run once in Supabase > SQL Editor after 002. Safe to run again.
 --
 -- kelurahan_kode is the Kepmendagri code (No 300.2.2-2138 Tahun 2025),

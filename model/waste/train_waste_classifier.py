@@ -39,7 +39,7 @@ import os
 import shutil
 import random
 
-# Mapping dari kelas dataset publik ke 3 kelas target drain-eye.
+# Mapping dari kelas dataset publik ke 3 kelas target LANCAR.
 # Sesuaikan kalau nama folder di dataset yang kamu download beda.
 CLASS_MAPPING = {
     "biological": "organic",
