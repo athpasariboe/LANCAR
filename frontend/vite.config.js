@@ -5,7 +5,8 @@ import { VitePWA } from 'vite-plugin-pwa'
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  const apiUrl = env.VITE_API_URL || 'https://drain-eye-production.up.railway.app'
+  // Dari frontend/.env — tidak ada default (lihat src/config.js).
+  const apiUrl = (env.VITE_API_URL || '').trim().replace(/\/+$/, '')
 
   return {
     plugins: [
@@ -34,7 +35,7 @@ export default defineConfig(({ mode }) => {
           // kalau gagal/timeout baru pakai data cache terakhir — bukan data kosong.
           runtimeCaching: [
             {
-              urlPattern: ({ url }) => url.origin === apiUrl,
+              urlPattern: ({ url }) => apiUrl !== '' && url.origin === apiUrl,
               handler: 'NetworkFirst',
               options: {
                 cacheName: 'drain-eye-api-cache',

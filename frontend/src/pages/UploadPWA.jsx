@@ -4,7 +4,7 @@ import { useAuth } from '../AuthContext'
 import Navbar from '../components/Navbar'
 import './UploadPWA.css'
 
-const API = import.meta.env.VITE_API_URL || 'https://drain-eye-production.up.railway.app'
+import { API_URL as API } from '../config'
 
 // HARUS sinkron dengan KELURAHAN_LIST di lstm_service.py dan
 // KELURAHAN_KECAMATAN di routes_dashboard.py — kalau warga lapor

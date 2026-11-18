@@ -17,6 +17,11 @@ model/yolov8/*.pt
 model/severity/raw_dataset/
 model/severity/raw_dataset.zip
 
-# Environment
+# Environment (keys stay local; only the .env.example templates are committed)
 .env
 *.env
+.env.*
+!.env.example
+
+# Local Claude Code launch config (machine-specific paths)
+.claude/

@@ -6,7 +6,7 @@ import 'leaflet/dist/leaflet.css'
 import Navbar from '../components/Navbar'
 import './Dashboard.css'
 
-const API = import.meta.env.VITE_API_URL || 'https://drain-eye-production.up.railway.app'
+import { API_URL as API } from '../config'
 const JAKARTA_CENTER = [-6.2088, 106.8456]
 
 const priorityLabel = (p) => (p === 1 ? 'P1' : 'P2')

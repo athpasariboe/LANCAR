@@ -3,7 +3,7 @@ import Navbar from '../components/Navbar'
 import { fetchWithRetry } from '../utils/apiClient'
 import './Laporan.css'
 
-const API = import.meta.env.VITE_API_URL || 'https://drain-eye-production.up.railway.app'
+import { API_URL as API } from '../config'
 
 const RISK_LABELS = {
   low:      { label: 'Rendah',  color: '#27500A', bg: '#EAF3DE' },

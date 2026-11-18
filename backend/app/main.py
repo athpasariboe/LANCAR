@@ -7,9 +7,14 @@ for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
         _stream.reconfigure(encoding="utf-8", errors="replace")
 
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.api import routes_detection, routes_risk, routes_dashboard
+
+# Baca backend/.env (kalau ada) sebelum modul lain membaca os.environ.
+load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env"))
+
+from app.api import routes_detection, routes_risk, routes_dashboard  # noqa: E402
 
 app = FastAPI(
     title="DRAIN-EYE API",
@@ -17,11 +22,17 @@ app = FastAPI(
     version="1.0.0"
 )
 
+# Alamat frontend yang boleh memanggil API, dipisah koma. Contoh:
+# ALLOWED_ORIGINS=http://localhost:5173,https://drain-eye-kita.vercel.app
+ALLOWED_ORIGINS = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("ALLOWED_ORIGINS", "http://localhost:5173").split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-    "http://localhost:5173",
-    "https://drain-eye-tbnt.vercel.app"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

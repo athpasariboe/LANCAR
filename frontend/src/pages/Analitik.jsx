@@ -7,7 +7,7 @@ import {
 import './Analitik.css'
 import Navbar from '../components/Navbar'
 
-const API = import.meta.env.VITE_API_URL || 'https://drain-eye-production.up.railway.app'
+import { API_URL as API } from '../config'
 
 const COLORS = {
   critical: '#E24B4A',

@@ -5,7 +5,7 @@ import Navbar from '../components/Navbar'
 import { fetchWithRetry } from '../utils/apiClient'
 import './Peta.css'
 
-const API = import.meta.env.VITE_API_URL || 'https://drain-eye-production.up.railway.app'
+import { API_URL as API } from '../config'
 const JAKARTA_CENTER = [-6.2088, 106.8456]
 
 const LEVEL_COLOR = {
